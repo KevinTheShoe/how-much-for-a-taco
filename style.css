@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 
 body {
-	font: 14px/1.6 Carlito,Calibri,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+	font: 18px/1.6 Calibri,system-ui,sans-serif;
 	color: var(--text);
 	margin: 40px;
 }
@@ -45,6 +45,7 @@ td {
 }
 
 .picker-section {
+	font-size: 14px;
 	display: flex;
 	gap: 10px;
 	overflow: auto;
