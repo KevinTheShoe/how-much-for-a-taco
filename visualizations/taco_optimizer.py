@@ -457,8 +457,15 @@ if __name__ == "__main__":
             )
 
     output = {
-        **results["ground_beef"],
-        "by_filling": results
+        "by_filling": {
+            filling_type: {
+                "max_tacos": result["max_tacos"],
+                "overall": result["overall"],
+                "single": result["single"]
+            }
+            for filling_type, result in results.items()
+            if filling_type != "ground_turkey"
+        }
     }
 
     path = DATA / "optimal_taco_costs.json"
