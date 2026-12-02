@@ -4,7 +4,7 @@
 	--text: #333;
 	--muted: #666;
 	--coupon: #d9a441;
-	--border: #e3e2de;
+	--border: #ccc;
 }
 
 * { box-sizing: border-box; }
@@ -32,11 +32,11 @@ table {
 	border-collapse: collapse;
 }
 th {
-	padding: 10px;
+	padding: 10px 20px;
 	text-align: left;
 }
 td {
-	padding: 10px;
+	padding: 10px 20px;
 	border-top: 1px solid var(--border);
 }
 
@@ -50,11 +50,12 @@ td {
 	max-width: 1200px;
 	margin-inline: auto;
 	display: grid;
-	grid-template-columns: auto 1fr;
+	grid-template-columns: min-content 1fr;
 }
 
 .cards {
 	background: var(--bg);
+	border: 1px solid var(--border);
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 	grid-template-rows: min-content;
@@ -95,5 +96,9 @@ td {
 }
 
 .picker-active {
+	position: relative;
 	background: var(--bg);
+	border-left: 1px solid var(--border);
+	box-shadow: 2px 0 0 var(--bg);
+	z-index: 1;
 }
