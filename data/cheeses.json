@@ -4,7 +4,7 @@
     "name": "Kroger® Mexican Style Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050204",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -12,7 +12,7 @@
     "name": "Kroger® Nacho & Taco Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050176",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -20,7 +20,7 @@
     "name": "Kraft Mexican Style Four Cheese Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090134",
     "price": 3.29,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -28,7 +28,7 @@
     "name": "Sargento® Off the Block Fine Cut 4 Cheese Mexican Blend Natural Cheese Shreds",
     "image": "https://www.kroger.com/product/images/medium/front/0004610040092",
     "price": 3.33,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -36,7 +36,7 @@
     "name": "Kroger® Medium Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050339",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -44,7 +44,7 @@
     "name": "Kroger® Mild Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050170",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -52,7 +52,7 @@
     "name": "Kroger® Sharp Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050158",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -60,7 +60,7 @@
     "name": "Kroger® Monterey Jack Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050202",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -68,7 +68,7 @@
     "name": "Kroger® Cheddar Jack Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050183",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -76,7 +76,7 @@
     "name": "Kroger® Colby Jack Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050174",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -84,7 +84,7 @@
     "name": "Kroger® Mexican Style Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111015131",
     "price": 2.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers 30th St"
   },
   {
@@ -92,7 +92,7 @@
     "name": "Kroger® Mexican Style Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050204",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -100,7 +100,7 @@
     "name": "Kraft Mexican Style Four Cheese Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090104",
     "price": 5.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -108,7 +108,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050358?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -116,7 +116,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style Taco Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197520?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -124,7 +124,7 @@
     "name": "Mexican Blend Cheese, 6oz",
     "image": "https://m.media-amazon.com/images/I/51-a6OjKH8L.jpg",
     "price": 4.49,
-    "ounces": 6,
+    "units": 6,
     "store": "Whole Foods Pearl"
   },
   {
@@ -132,7 +132,7 @@
     "name": "Mexican Style Cheese Shreds, 8oz",
     "image": "https://m.media-amazon.com/images/I/81nC6+fnx3L.jpg",
     "price": 5.52,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -140,7 +140,7 @@
     "name": "365 Grated Cotija Cheese, 4oz",
     "image": "https://m.media-amazon.com/images/I/51F3Uc7p0YL.jpg",
     "price": 3.29,
-    "ounces": 4,
+    "units": 4,
     "store": "Whole Foods Pearl"
   },
   {
@@ -148,7 +148,7 @@
     "name": "365 Oaxaca Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/615gqBXmBSL.jpg",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -156,7 +156,7 @@
     "name": "Lucerne Cheese Finely Shredded Mild Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050741?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -164,7 +164,7 @@
     "name": "Lucerne Cheese Finely Shredded Sharp Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960159067?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -172,7 +172,7 @@
     "name": "Lucerne Cheese Finely Shredded Monterey Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197517?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -180,7 +180,7 @@
     "name": "Lucerne Cheddar Jack Cheese Shred - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960491279?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -188,7 +188,7 @@
     "name": "Lucerne Cheese Finely Shredded Colby Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197516?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -196,7 +196,7 @@
     "name": "Tillamook Farmstyle Thick Cut Mexican 4 Cheese Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0007283001140",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -204,7 +204,7 @@
     "name": "Tillamook Farmstyle Fine Cut Mexican Blend Shredded Cheese - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/970119708?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -212,7 +212,7 @@
     "name": "Kraft Mexican Style Cheddar Jack Finely Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090156",
     "price": 3.29,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -220,7 +220,7 @@
     "name": "Kraft Colby Jack Finely Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090155",
     "price": 3.29,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -228,7 +228,7 @@
     "name": "Kraft Mild Cheddar Finely Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090137",
     "price": 3.29,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -236,7 +236,7 @@
     "name": "Kraft Sharp Cheddar Finely Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090136",
     "price": 3.29,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -244,7 +244,7 @@
     "name": "Cacique® Cotija Part Skim Milk Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0007456200110",
     "price": 3.99,
-    "ounces": 10,
+    "units": 10,
     "store": "King Soopers 30th St"
   },
   {
@@ -252,7 +252,7 @@
     "name": "Cacique® Queso Fresco",
     "image": "https://www.kroger.com/product/images/medium/front/0007456240110",
     "price": 3.39,
-    "ounces": 10,
+    "units": 10,
     "store": "King Soopers 30th St"
   },
   {
@@ -260,7 +260,7 @@
     "name": "Kraft Mexican Style Four Cheese Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0084037090104",
     "price": 5.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers 30th St"
   },
   {
@@ -268,7 +268,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050358?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -276,7 +276,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style Taco Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197520?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -284,7 +284,7 @@
     "name": "Mexican Blend Cheese, 6oz",
     "image": "https://m.media-amazon.com/images/I/51-a6OjKH8L.jpg",
     "price": 4.49,
-    "ounces": 6,
+    "units": 6,
     "store": "Whole Foods Alpine"
   },
   {
@@ -292,7 +292,7 @@
     "name": "365 Grated Cotija Cheese, 4oz",
     "image": "https://m.media-amazon.com/images/I/51F3Uc7p0YL.jpg",
     "price": 2.99,
-    "ounces": 4,
+    "units": 4,
     "store": "Whole Foods Alpine"
   },
   {
@@ -300,7 +300,7 @@
     "name": "365 Oaxaca Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/615gqBXmBSL.jpg",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Alpine"
   },
   {
@@ -308,7 +308,7 @@
     "name": "Lucerne Cheese Finely Shredded Mild Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050741?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -316,7 +316,7 @@
     "name": "Lucerne Cheese Finely Shredded Sharp Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960159067?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -324,7 +324,7 @@
     "name": "Lucerne Cheese Finely Shredded Monterey Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197517?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -332,7 +332,7 @@
     "name": "Lucerne Cheddar Jack Cheese Shred - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960491279?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -340,7 +340,7 @@
     "name": "Lucerne Cheese Finely Shredded Colby Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197516?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -348,7 +348,7 @@
     "name": "Tillamook Farmstyle Fine Cut Mexican Blend Shredded Cheese - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/970119708?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -356,7 +356,7 @@
     "name": "Cacique® Oaxaca Part Skim Milk Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0007456200115",
     "price": 3.99,
-    "ounces": 10,
+    "units": 10,
     "store": "King Soopers 30th St"
   },
   {
@@ -364,7 +364,7 @@
     "name": "Cacique® Ranchero® Part Skim Milk Queso Fresco Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0007456200100",
     "price": 2.99,
-    "ounces": 10,
+    "units": 10,
     "store": "King Soopers 30th St"
   },
   {
@@ -372,7 +372,7 @@
     "name": "Cacique Queso Fresco Cheese - 10 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960023364?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.99,
-    "ounces": 10,
+    "units": 10,
     "store": "Safeway Arapahoe"
   },
   {
@@ -380,7 +380,7 @@
     "name": "El Mexicano Cotija Queso Cheese - 10 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960041042?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.49,
-    "ounces": 10,
+    "units": 10,
     "store": "Safeway Arapahoe"
   },
   {
@@ -388,7 +388,7 @@
     "name": "Kroger® Medium Cheddar Block Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111058626",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -396,7 +396,7 @@
     "name": "Kroger® Sharp Cheddar Block Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111058627",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -404,7 +404,7 @@
     "name": "Kroger® Monterey Jack Block Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111058624",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -412,7 +412,7 @@
     "name": "Kroger® Colby Jack Block Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111058678",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -420,7 +420,7 @@
     "name": "Lucerne Cheese Medium Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050114?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -428,7 +428,7 @@
     "name": "Lucerne Cheese Sharp Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050115?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -436,7 +436,7 @@
     "name": "Lucerne Cheese Monterey Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050117?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -444,7 +444,7 @@
     "name": "Lucerne Cheese Chunk Colby Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/970591728?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -452,7 +452,7 @@
     "name": "365 Medium Cheddar Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/51Kqoyb63vL.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -460,7 +460,7 @@
     "name": "Queso Fresco Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/81VaufprnIL.jpg",
     "price": 3.49,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -468,7 +468,7 @@
     "name": "Shredded Mild Cheddar, 8oz",
     "image": "https://m.media-amazon.com/images/I/61cniWaTs0L.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -476,7 +476,7 @@
     "name": "Sharp Cheddar Cheese Shreds, 8oz",
     "image": "https://m.media-amazon.com/images/I/51SiHx8KjLL.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Pearl"
   },
   {
@@ -484,7 +484,7 @@
     "name": "Simple Truth Organic® Mexican Style Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111013528",
     "price": 3.59,
-    "ounces": 6,
+    "units": 6,
     "store": "King Soopers 30th St"
   },
   {
@@ -492,7 +492,7 @@
     "name": "Simple Truth™ Dairy Free Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111008926",
     "price": 3.69,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -500,7 +500,7 @@
     "name": "Kroger® Mild Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111015130",
     "price": 2.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers 30th St"
   },
   {
@@ -508,7 +508,7 @@
     "name": "Kroger® Sharp Cheddar Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111015132",
     "price": 2.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers 30th St"
   },
   {
@@ -516,7 +516,7 @@
     "name": "Kroger® Colby Jack Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111015133",
     "price": 2.99,
-    "ounces": 16,
+    "units": 16,
     "store": "King Soopers 30th St"
   },
   {
@@ -524,7 +524,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend - 32 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050452?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 7.99,
-    "ounces": 32,
+    "units": 32,
     "store": "Safeway Arapahoe"
   },
   {
@@ -532,7 +532,7 @@
     "name": "Sargento Off the Block Fine Cut Sharp Cheddar Natural Cheese Shreds",
     "image": "https://www.kroger.com/product/images/medium/front/0004610040066",
     "price": 3.33,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -540,7 +540,7 @@
     "name": "TillamookÂ® Mexican Blend Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0007283001125",
     "price": 4.99,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   },
   {
@@ -548,7 +548,7 @@
     "name": "3 Cheese Mexican Blend, 6oz",
     "image": "https://m.media-amazon.com/images/I/71SZtoirINL.jpg",
     "price": 6.49,
-    "ounces": 6,
+    "units": 6,
     "store": "Whole Foods Pearl"
   },
   {
@@ -556,7 +556,7 @@
     "name": "Cacique Queso Fresco Cheese - 10 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960023364?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.99,
-    "ounces": 10,
+    "units": 10,
     "store": "Safeway 28th St"
   },
   {
@@ -564,7 +564,7 @@
     "name": "El Mexicano Cotija Queso Cheese - 10 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960041042?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.49,
-    "ounces": 10,
+    "units": 10,
     "store": "Safeway 28th St"
   },
   {
@@ -572,7 +572,7 @@
     "name": "Lucerne Cheese Medium Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050114?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -580,7 +580,7 @@
     "name": "Lucerne Cheese Sharp Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050115?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -588,7 +588,7 @@
     "name": "Lucerne Cheese Monterey Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050117?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -596,7 +596,7 @@
     "name": "Lucerne Cheese Chunk Colby Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/970591728?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -604,7 +604,7 @@
     "name": "365 Medium Cheddar Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/51Kqoyb63vL.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Alpine"
   },
   {
@@ -612,7 +612,7 @@
     "name": "Queso Fresco Cheese, 8oz",
     "image": "https://m.media-amazon.com/images/I/81VaufprnIL.jpg",
     "price": 3.49,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Alpine"
   },
   {
@@ -620,7 +620,7 @@
     "name": "Shredded Mild Cheddar, 8oz",
     "image": "https://m.media-amazon.com/images/I/61cniWaTs0L.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Alpine"
   },
   {
@@ -628,7 +628,7 @@
     "name": "Sharp Cheddar Cheese Shreds, 8oz",
     "image": "https://m.media-amazon.com/images/I/51SiHx8KjLL.jpg",
     "price": 2.99,
-    "ounces": 8,
+    "units": 8,
     "store": "Whole Foods Alpine"
   },
   {
@@ -636,7 +636,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend - 32 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050452?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 7.99,
-    "ounces": 32,
+    "units": 32,
     "store": "Safeway 28th St"
   },
   {
@@ -644,7 +644,7 @@
     "name": "3 Cheese Mexican Blend, 6oz",
     "image": "https://m.media-amazon.com/images/I/71SZtoirINL.jpg",
     "price": 6.49,
-    "ounces": 6,
+    "units": 6,
     "store": "Whole Foods Alpine"
   },
   {
@@ -652,7 +652,7 @@
     "name": "Lucerne Cheese Shredded Medium Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050432?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -660,7 +660,7 @@
     "name": "Lucerne Cheese Mexican Blend Thick Cut Shredded- 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960351132?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -668,7 +668,7 @@
     "name": "Lucerne Cheese Finely Shredded Triple Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960109669?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -676,7 +676,7 @@
     "name": "Lucerne Cheese Shredded Cheddar Sharp - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050744?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -684,7 +684,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend Reduced Fat - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960010235?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -692,7 +692,7 @@
     "name": "Lucerne Cheese Shredded Cheddar Sharp WI-NY-VT Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197521?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -700,7 +700,7 @@
     "name": "Lucerne Cheese Cheddar Medium Thick Cut Shredded - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960370647?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -708,7 +708,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style Nacho Blend with Jalapeno Peppers - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197519?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -716,7 +716,7 @@
     "name": "Lucerne Cheese Finely Shredded Cheddar Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960032466?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway Arapahoe"
   },
   {
@@ -724,7 +724,7 @@
     "name": "Lucerne Cheese Shredded Medium Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/137050432?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -732,7 +732,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style 4 Cheese Blend Reduced Fat - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960010235?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -740,7 +740,7 @@
     "name": "Lucerne Cheese Mexican Blend Thick Cut Shredded- 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960351132?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -748,7 +748,7 @@
     "name": "Lucerne Cheese Finely Shredded Mexican Style Nacho Blend with Jalapeno Peppers - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197519?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -756,7 +756,7 @@
     "name": "Lucerne Cheese Shredded Cheddar Sharp - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/237050744?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -764,7 +764,7 @@
     "name": "Lucerne Cheese Finely Shredded Cheddar Jack - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960032466?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -772,7 +772,7 @@
     "name": "Lucerne Cheese Shredded Cheddar Sharp WI-NY-VT Blend - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960197521?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -780,7 +780,7 @@
     "name": "Lucerne Cheese Finely Shredded Triple Cheddar - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960109669?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -788,7 +788,7 @@
     "name": "Lucerne Cheese Cheddar Medium Thick Cut Shredded - 8 Oz",
     "image": "https://images.albertsons-media.com/is/image/ABS/960370647?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.67,
-    "ounces": 8,
+    "units": 8,
     "store": "Safeway 28th St"
   },
   {
@@ -796,7 +796,7 @@
     "name": "Kroger® Reduced Fat Mexican Style Shredded Cheese",
     "image": "https://www.kroger.com/product/images/medium/front/0001111050171",
     "price": 2.0,
-    "ounces": 8,
+    "units": 8,
     "store": "King Soopers 30th St"
   }
 ]
