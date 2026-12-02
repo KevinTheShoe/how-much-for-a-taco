@@ -1,7 +1,13 @@
-import shells from './data/shells.json' with { type: 'json' };
-import fillings from './data/fillings.json' with { type: 'json' };
-import cheeses from './data/cheeses.json' with { type: 'json' };
-import lettuces from './data/lettuces.json' with { type: 'json' };
+import data from './data/picker.json' with { type: 'json' };
+
+
+let picker = {
+	'row': 'shell',
+	'shell': data.shell[0],
+	'filling': data.filling[0],
+	'cheese': data.cheese[0],
+	'lettuce': data.lettuce[0],
+}
 
 
 // element factories
@@ -45,7 +51,9 @@ function productCard(p) {
 }
 
 
-function rowClick(el, data) {
+function rowClick(el) {
+	// set row
+	picker.row = el.dataset.pickerRow;
 	// remove active from siblings
 	for (const sibling of el.parentElement.children) {
 		sibling.classList.remove('picker-active');
@@ -53,22 +61,14 @@ function rowClick(el, data) {
 	// give active to self
 	el.classList.add('picker-active');
 	// change results to corresponding data
-	document.getElementById('picker-results').replaceChildren(...data.map(productCard));
+	document.getElementById('picker-results').replaceChildren(...data[picker.row].map(productCard));
 }
 
 
-document.getElementById('shell-row').addEventListener('click', function() {
-	rowClick(this, shells);
-});
-document.getElementById('filling-row').addEventListener('click', function() {
-	rowClick(this, fillings);
-});
-document.getElementById('cheese-row').addEventListener('click', function() {
-	rowClick(this, cheeses);
-});
-document.getElementById('lettuce-row').addEventListener('click', function() {
-	rowClick(this, lettuces);
+// row click event handlers
+document.querySelectorAll('[data-picker-row]').forEach((el) => {
+	el.addEventListener('click', function() { rowClick(this); });
 });
 
 
-rowClick(document.getElementById('shell-row'), shells); // hacky but we're short on time
+rowClick(document.querySelector('[data-picker-row="shell"]')); // hacky but we're short on time
