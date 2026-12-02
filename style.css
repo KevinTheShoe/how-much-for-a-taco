@@ -43,7 +43,8 @@ td {
 .grey-section {
 	max-width: 100%;
 	background: var(--card);
-	padding-block: 20px;
+	padding-block: 40px;
+	margin-block: 40px;
 }
 
 .two-col {
