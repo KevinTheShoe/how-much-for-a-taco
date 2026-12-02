@@ -1,10 +1,10 @@
 :root {
 	--bg: white;
-	--card: #eee;
+	--card: #faf9fd;
 	--text: #333;
 	--muted: #666;
-	--highlight: #ede;
-	--border: #ccc;
+	--highlight: #eee9f8;
+	--border: #e1dce9;
 }
 
 * { box-sizing: border-box; }
