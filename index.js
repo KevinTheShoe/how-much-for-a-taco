@@ -51,6 +51,43 @@ function productCard(p) {
 }
 
 
+function updateTable() {
+	// units per taco (count for shells, ounces for everything else)
+	const portions = {
+		shell: 1,
+		filling: 1.3,
+		cheese: 0.5,
+		lettuce: 0.25,
+	};
+
+	// get servings per item
+	const servings = {};
+	for (const key in picker) {
+		servings[key] = picker[key].units / portions[key];
+	}
+
+	// get maximum tacos from a single item
+	const max = Math.floor(Math.max(...Object.values(servings)));
+
+	// update each row
+	for (const key in picker) {
+		const item = picker[key];
+		const row = document.querySelector(`[data-picker-row="${key}"]`);
+
+		// multiply without exceeding max tacos
+		let mult = 1;
+		while (Math.floor(servings[key] * (mult + 1)) <= max) {
+			mult++;
+		}
+
+		row.querySelector('.picker-picked').replaceChildren(productCard(item));
+		row.querySelector('.picker-mult').textContent = `x ${mult}`;
+		row.querySelector('.picker-cost').textContent = money(item.price * mult);
+		row.querySelector('.picker-tacos').textContent = Math.floor(servings[key] * mult);
+	}
+}
+
+
 function rowClick(el) {
 	// set row
 	picker_row = el.dataset.pickerRow;
@@ -81,12 +118,14 @@ document.querySelectorAll('[data-picker-row]').forEach((el) => {
 });
 
 // card click event handler
-document.addEventListener('click', e => {
+document.getElementById('picker-results').addEventListener('click', e => {
 	const picked = e.target.closest('[data-product]');
 	if (!picked) return;
 	picker[picker_row] = data[picker_row].find((item) => String(item.id) === picked.dataset.product);
+	updateTable();
 	highlightPicked();
 });
 
 
+updateTable();
 rowClick(document.querySelector('[data-picker-row="shell"]')); // hacky but we're short on time
