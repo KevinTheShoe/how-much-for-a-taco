@@ -108,6 +108,12 @@ td {
 	background: var(--highlight);
 }
 
+#picker-summary {
+	max-width: 800px;
+	margin: 30px auto 0;
+	text-align: center;
+}
+
 
 /* Grocery cost visualizations */
 

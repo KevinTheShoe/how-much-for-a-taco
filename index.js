@@ -68,6 +68,8 @@ function updateTable() {
 
 	// get maximum tacos from a single item
 	const max = Math.floor(Math.max(...Object.values(servings)));
+	let total = 0;
+	let tacos = max;
 
 	// update each row
 	for (const key in picker) {
@@ -84,7 +86,24 @@ function updateTable() {
 		row.querySelector('.picker-mult').textContent = `x ${mult}`;
 		row.querySelector('.picker-cost').textContent = money(item.price * mult);
 		row.querySelector('.picker-tacos').textContent = Math.floor(servings[key] * mult);
+
+		total += item.price * mult;
+		tacos = Math.min(tacos, Math.floor(servings[key] * mult));
 	}
+
+	// compare total cost to taco bell
+	const tb_price = 1.99;
+	const tb_total = tacos * tb_price;
+	const savings = tb_total - total;
+	const percent = savings / tb_total * 100;
+
+	document.getElementById('picker-summary').innerHTML = `
+		Home: <strong>${money(total)} (${money(total / tacos)} per taco)</strong> for ${tacos} tacos
+		<br>
+		Taco Bell: <strong>${money(tb_total)} (${money(tb_price)} per taco)</strong> for ${tacos} tacos
+		<br>
+		${savings >= 0 ? 'Save' : 'Spend'} <strong>${money(Math.abs(savings))} (${Math.abs(percent).toFixed(1)}%)</strong> ${savings >= 0 ? '' : 'more '}at home.
+	`;
 }
 
 
