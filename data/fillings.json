@@ -5,6 +5,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097971",
     "price": 4.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -13,6 +14,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096972",
     "price": 7.29,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -21,6 +23,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002718256550",
     "price": 8.0,
     "units": 32,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -29,6 +32,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097920",
     "price": 6.79,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -37,6 +41,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097975",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -45,6 +50,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096920",
     "price": 9.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -53,6 +59,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111065648",
     "price": 12.0,
     "units": 36,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -61,6 +68,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097972",
     "price": 19.79,
     "units": 48,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -69,6 +77,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096874",
     "price": 5.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -77,6 +86,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096875",
     "price": 4.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -85,6 +95,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007274506328",
     "price": 5.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -93,6 +104,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097275",
     "price": 3.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -101,6 +113,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007456200508",
     "price": 1.99,
     "units": 9,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -109,6 +122,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007456200509",
     "price": 1.99,
     "units": 9,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -117,6 +131,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0021864800000",
     "price": 4.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -125,6 +140,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096713",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -133,6 +149,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096715",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -141,6 +158,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111086503",
     "price": 1.19,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -149,6 +167,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004430010632",
     "price": 1.89,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -157,6 +176,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600082121",
     "price": 2.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -165,6 +185,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0003940001880",
     "price": 1.25,
     "units": 15,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -173,6 +194,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111089681",
     "price": 1.19,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -181,6 +203,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111012114",
     "price": 1.0,
     "units": 15.5,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -189,6 +212,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0003940001810",
     "price": 1.69,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -197,6 +221,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004133102901",
     "price": 2.29,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -205,6 +230,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004430010724",
     "price": 1.89,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -213,6 +239,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0081005729076",
     "price": 4.99,
     "units": 12,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -221,6 +248,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007456206205",
     "price": 2.29,
     "units": 9,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -229,6 +257,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960129763?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 9.98,
     "units": 32,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -237,6 +266,7 @@
     "image": "https://m.media-amazon.com/images/I/61EYd5FuFtL.jpg",
     "price": 7.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -245,6 +275,7 @@
     "image": "https://m.media-amazon.com/images/I/61EYd5FuFtL.jpg",
     "price": 7.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -253,6 +284,7 @@
     "image": "https://m.media-amazon.com/images/I/81ZzmlYkYqL.jpg",
     "price": 7.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -261,6 +293,7 @@
     "image": "https://m.media-amazon.com/images/I/81iQNUkiM-L.jpg",
     "price": 8.19,
     "units": 8,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -269,6 +302,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0084223400098",
     "price": 5.79,
     "units": 13.7,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -277,6 +311,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970467778?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 7.49,
     "units": 20,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -285,6 +320,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960136572?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 10.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -293,6 +329,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/288100056?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 9.36,
     "units": 20,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -301,6 +338,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/971245775?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 8.99,
     "units": 32,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -309,6 +347,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970115631?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -317,6 +356,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960157363?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -325,6 +365,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960244315?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -333,6 +374,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960290117?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -341,6 +383,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/188650344?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.59,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -349,6 +392,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960076450?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -357,6 +401,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/971273865?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -365,6 +410,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/124150102?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.69,
     "units": 15,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -373,6 +419,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097971",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -381,6 +428,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096972",
     "price": 8.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -389,6 +437,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002718256550",
     "price": 8.0,
     "units": 32,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -397,6 +446,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097920",
     "price": 6.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -405,6 +455,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096920",
     "price": 11.49,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -413,6 +464,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097972",
     "price": 17.97,
     "units": 48,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -421,6 +473,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111096875",
     "price": 4.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -429,6 +482,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111097275",
     "price": 3.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -437,6 +491,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004430010632",
     "price": 1.5,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -445,6 +500,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0003940001880",
     "price": 1.25,
     "units": 15,
+    "unit": "ounces",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -453,6 +509,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960129763?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 9.98,
     "units": 32,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -461,6 +518,7 @@
     "image": "https://m.media-amazon.com/images/I/81ZzmlYkYqL.jpg",
     "price": 7.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -469,6 +527,7 @@
     "image": "https://m.media-amazon.com/images/I/81iQNUkiM-L.jpg",
     "price": 8.19,
     "units": 8,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -477,6 +536,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970467778?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 7.49,
     "units": 20,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -485,6 +545,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960136572?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 10.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -493,6 +554,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/288100056?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 9.36,
     "units": 20,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -501,6 +563,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/971245775?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 8.99,
     "units": 32,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -509,6 +572,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970115631?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -517,6 +581,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960157363?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -525,6 +590,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960244315?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -533,6 +599,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960290117?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -541,6 +608,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/188650344?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.59,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -549,6 +617,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960076450?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -557,6 +626,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/971273865?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 13.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -565,6 +635,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127100254?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 4.99,
     "units": 15.4,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -573,6 +644,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960021864?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.5,
     "units": 9,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -581,6 +653,7 @@
     "image": "https://m.media-amazon.com/images/I/61AbBq7qoxL.jpg",
     "price": 7.1,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -589,6 +662,7 @@
     "image": "https://m.media-amazon.com/images/I/61XXD4LhV7L.jpg",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -597,6 +671,7 @@
     "image": "https://m.media-amazon.com/images/I/71cKCo7PXvL.jpg",
     "price": 6.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -605,6 +680,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111069647",
     "price": 10.0,
     "units": 48,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -613,6 +689,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960100469?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway Arapahoe"
   },
   {
@@ -621,6 +698,7 @@
     "image": "https://m.media-amazon.com/images/I/712J2q1rKmL.jpg",
     "price": 1.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -629,6 +707,7 @@
     "image": "https://m.media-amazon.com/images/I/51zT6SXgshL.jpg",
     "price": 1.09,
     "units": 15,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -637,6 +716,7 @@
     "image": "https://m.media-amazon.com/images/I/81GPnmDX4iL.jpg",
     "price": 8.99,
     "units": 10,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -645,6 +725,7 @@
     "image": "https://m.media-amazon.com/images/I/81nxVBN5wVL.jpg",
     "price": 8.99,
     "units": 10,
+    "unit": "ounces",
     "store": "Whole Foods Pearl"
   },
   {
@@ -653,6 +734,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007274554618",
     "price": 11.0,
     "units": 36,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -661,6 +743,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007274566629",
     "price": 10.0,
     "units": 18,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -669,6 +752,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0082979302293",
     "price": 11.99,
     "units": 15,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -677,6 +761,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0020974500000",
     "price": 15.98,
     "units": 32,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -685,6 +770,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111060556",
     "price": 3.69,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -693,6 +779,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004222230200",
     "price": 6.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -701,6 +788,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111066275",
     "price": 5.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -709,6 +797,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111067478",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "King Soopers 30th St"
   },
   {
@@ -717,6 +806,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/124150102?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.69,
     "units": 15,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -725,6 +815,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127100254?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 4.99,
     "units": 15.4,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -733,6 +824,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960021864?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.5,
     "units": 9,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -741,6 +833,7 @@
     "image": "https://m.media-amazon.com/images/I/61AbBq7qoxL.jpg",
     "price": 7.1,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -749,6 +842,7 @@
     "image": "https://m.media-amazon.com/images/I/61XXD4LhV7L.jpg",
     "price": 8.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -757,6 +851,7 @@
     "image": "https://m.media-amazon.com/images/I/71cKCo7PXvL.jpg",
     "price": 6.99,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -765,6 +860,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960100469?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 6.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Safeway 28th St"
   },
   {
@@ -773,6 +869,7 @@
     "image": "https://m.media-amazon.com/images/I/712J2q1rKmL.jpg",
     "price": 1.49,
     "units": 16,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -781,6 +878,7 @@
     "image": "https://m.media-amazon.com/images/I/51zT6SXgshL.jpg",
     "price": 1.09,
     "units": 15,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -789,6 +887,7 @@
     "image": "https://m.media-amazon.com/images/I/81GPnmDX4iL.jpg",
     "price": 9.29,
     "units": 10,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   },
   {
@@ -797,6 +896,7 @@
     "image": "https://m.media-amazon.com/images/I/81nxVBN5wVL.jpg",
     "price": 9.29,
     "units": 10,
+    "unit": "ounces",
     "store": "Whole Foods Alpine"
   }
 ]

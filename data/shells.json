@@ -5,6 +5,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111085475",
     "price": 1.69,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -13,6 +14,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004150151945",
     "price": 2.0,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -21,6 +23,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600027918",
     "price": 2.49,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -29,6 +32,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111005265",
     "price": 1.99,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -37,6 +41,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111015049",
     "price": 3.79,
     "units": 20,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -45,6 +50,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373100415",
     "price": 2.99,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -53,6 +59,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373106002",
     "price": 1.99,
     "units": 30,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -61,6 +68,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373106300",
     "price": 1.99,
     "units": 30,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -69,6 +77,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127100104?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 3.29,
     "units": 12,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -77,6 +86,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127104069?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.79,
     "units": 12,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -85,6 +95,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960238504?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.79,
     "units": 12,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -93,6 +104,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960227632?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 10,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -101,6 +113,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960086498?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.49,
     "units": 30,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -109,6 +122,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111013951",
     "price": 2.49,
     "units": 20,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -117,6 +131,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004856406000",
     "price": 4.49,
     "units": 80,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -125,6 +140,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004856407403",
     "price": 3.29,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -133,6 +149,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107151",
     "price": 2.99,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -141,6 +158,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107150",
     "price": 2.99,
     "units": 24,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -149,6 +167,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107109",
     "price": 5.49,
     "units": 8,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -157,6 +176,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111012633",
     "price": 3.49,
     "units": 8,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -165,6 +185,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970464331?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 20,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -173,6 +194,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960137594?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.49,
     "units": 18,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -181,6 +203,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107121",
     "price": 5.79,
     "units": 20,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -189,6 +212,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733100060",
     "price": 2.59,
     "units": 30,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -197,6 +221,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733100061",
     "price": 2.59,
     "units": 30,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -205,6 +230,7 @@
     "image": "https://m.media-amazon.com/images/I/91dnCNHPvyL.jpg",
     "price": 8.99,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -213,6 +239,7 @@
     "image": "https://m.media-amazon.com/images/I/51xopYLuRIL.jpg",
     "price": 4.99,
     "units": 18,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -221,6 +248,7 @@
     "image": "https://m.media-amazon.com/images/I/71QGe22AtYL.jpg",
     "price": 4.19,
     "units": 10,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -229,6 +257,7 @@
     "image": "https://m.media-amazon.com/images/I/71xhIYGuAFL.jpg",
     "price": 1.69,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -237,6 +266,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733103328",
     "price": 2.69,
     "units": 16,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -245,6 +275,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733110147",
     "price": 3.99,
     "units": 16,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -253,6 +284,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004856400051",
     "price": 4.39,
     "units": 6,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -261,6 +293,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373100415",
     "price": 2.79,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -269,6 +302,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373106002",
     "price": 2.79,
     "units": 30,
+    "unit": "count",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -277,6 +311,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127100104?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 3.29,
     "units": 12,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -285,6 +320,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127104069?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.79,
     "units": 12,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -293,6 +329,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960238504?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 1.79,
     "units": 12,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -301,6 +338,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960227632?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 10,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -309,6 +347,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960086498?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.49,
     "units": 30,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -317,6 +356,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/970464331?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.99,
     "units": 20,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -325,6 +365,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960137594?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 5.49,
     "units": 18,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -333,6 +374,7 @@
     "image": "https://m.media-amazon.com/images/I/91dnCNHPvyL.jpg",
     "price": 8.99,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -341,6 +383,7 @@
     "image": "https://m.media-amazon.com/images/I/51xopYLuRIL.jpg",
     "price": 4.99,
     "units": 18,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -349,6 +392,7 @@
     "image": "https://m.media-amazon.com/images/I/71QGe22AtYL.jpg",
     "price": 4.59,
     "units": 10,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -357,6 +401,7 @@
     "image": "https://m.media-amazon.com/images/I/71xhIYGuAFL.jpg",
     "price": 1.69,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -365,6 +410,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960519548?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 8.99,
     "units": 8,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -373,6 +419,7 @@
     "image": "https://m.media-amazon.com/images/I/81l53inxapL.jpg",
     "price": 5.69,
     "units": 8,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -381,6 +428,7 @@
     "image": "https://m.media-amazon.com/images/I/81l53inxapL.jpg",
     "price": 6.19,
     "units": 8,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -389,6 +437,7 @@
     "image": "https://m.media-amazon.com/images/I/81JDsOoqA-L.jpg",
     "price": 7.69,
     "units": 6,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -397,6 +446,7 @@
     "image": "https://m.media-amazon.com/images/I/81JDsOoqA-L.jpg",
     "price": 7.69,
     "units": 6,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -405,6 +455,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600081101",
     "price": 2.49,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -413,6 +464,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600081151",
     "price": 4.49,
     "units": 18,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -421,6 +473,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111085472",
     "price": 2.29,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -429,6 +482,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600013061",
     "price": 5.49,
     "units": 20,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -437,6 +491,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733100033",
     "price": 3.29,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -445,6 +500,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004856422132",
     "price": 3.99,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -453,6 +509,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004856400203",
     "price": 4.99,
     "units": 20,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -461,6 +518,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111015051",
     "price": 3.19,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -469,6 +527,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004494619036",
     "price": 2.5,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -477,6 +536,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107119",
     "price": 10.49,
     "units": 16,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -485,6 +545,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373100121",
     "price": 5.49,
     "units": 8,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -493,6 +554,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0007373107140",
     "price": 6.79,
     "units": 6,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -501,6 +563,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002100004694",
     "price": 3.19,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -509,6 +572,7 @@
     "image": "https://m.media-amazon.com/images/I/61FQuzRp33L.jpg",
     "price": 3.29,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -517,6 +581,7 @@
     "image": "https://m.media-amazon.com/images/I/61gZ5H8nXSL.jpg",
     "price": 3.29,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -525,6 +590,7 @@
     "image": "https://m.media-amazon.com/images/I/814GecGDq3L.jpg",
     "price": 6.49,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -533,6 +599,7 @@
     "image": "https://m.media-amazon.com/images/I/91YFpQQTA9L.jpg",
     "price": 5.49,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -541,6 +608,7 @@
     "image": "https://m.media-amazon.com/images/I/91BkaI5oLsL.jpg",
     "price": 6.49,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Pearl"
   },
   {
@@ -549,6 +617,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004150108360",
     "price": 2.0,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -557,6 +626,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004150149893",
     "price": 3.99,
     "units": 18,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -565,6 +635,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0081009178158",
     "price": 6.99,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -573,6 +644,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0086533600006",
     "price": 6.99,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -581,6 +653,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111087960",
     "price": 3.19,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -589,6 +662,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111087956",
     "price": 3.19,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -597,6 +671,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111008472",
     "price": 2.99,
     "units": 14,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -605,6 +680,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733103317",
     "price": 3.99,
     "units": 14,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -613,6 +689,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002733103212",
     "price": 4.99,
     "units": 8,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -621,6 +698,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600045395",
     "price": 4.19,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -629,6 +707,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600013656",
     "price": 4.19,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -637,6 +716,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600013524",
     "price": 4.69,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -645,6 +725,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600045818",
     "price": 4.19,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -653,6 +734,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600013733",
     "price": 4.99,
     "units": 10,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -661,6 +743,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0004600013839",
     "price": 4.79,
     "units": 8,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -669,6 +752,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002100008149",
     "price": 4.29,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -677,6 +761,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0002100008160",
     "price": 4.29,
     "units": 12,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -685,6 +770,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111015712",
     "price": 3.99,
     "units": 6,
+    "unit": "count",
     "store": "King Soopers 30th St"
   },
   {
@@ -693,6 +779,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960519548?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 8.99,
     "units": 8,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -701,6 +788,7 @@
     "image": "https://m.media-amazon.com/images/I/61FQuzRp33L.jpg",
     "price": 2.69,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -709,6 +797,7 @@
     "image": "https://m.media-amazon.com/images/I/61gZ5H8nXSL.jpg",
     "price": 2.69,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -717,6 +806,7 @@
     "image": "https://m.media-amazon.com/images/I/814GecGDq3L.jpg",
     "price": 6.49,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -725,6 +815,7 @@
     "image": "https://m.media-amazon.com/images/I/91YFpQQTA9L.jpg",
     "price": 5.49,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -733,6 +824,7 @@
     "image": "https://m.media-amazon.com/images/I/91BkaI5oLsL.jpg",
     "price": 6.29,
     "units": 12,
+    "unit": "count",
     "store": "Whole Foods Alpine"
   },
   {
@@ -741,6 +833,7 @@
     "image": "https://www.kroger.com/product/images/medium/front/0001111015712",
     "price": 3.99,
     "units": 6,
+    "unit": "count",
     "store": "King Soopers Gun Barrel"
   },
   {
@@ -749,6 +842,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960223477?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 10,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -757,6 +851,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960022067?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 30,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -765,6 +860,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960022067?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 30,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -773,6 +869,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960223477?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.29,
     "units": 10,
+    "unit": "count",
     "store": "Safeway 28th St"
   },
   {
@@ -781,6 +878,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960022081?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.49,
     "units": 30,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -789,6 +887,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/960021928?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.49,
     "units": 30,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   },
   {
@@ -797,6 +896,7 @@
     "image": "https://images.albertsons-media.com/is/image/ABS/127106239?$grid-product-card-mobile$&defaultImage=Not_Available",
     "price": 2.49,
     "units": 10,
+    "unit": "count",
     "store": "Safeway Arapahoe"
   }
 ]
