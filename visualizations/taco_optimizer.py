@@ -16,25 +16,21 @@ RECIPE = {
         "file": "shells.json",
         "serving": Fraction(1),
         "unit": "count",
-        "pattern": r"taco shell"
     },
     "filling": {
         "file": "fillings.json",
         "serving": Fraction(3, 2),
         "unit": "ounces",
-        "pattern": r"ground beef"
     },
     "lettuce": {
         "file": "lettuces.json",
         "serving": Fraction(1, 2),
         "unit": "ounces",
-        "pattern": r"iceberg lettuce"
     },
     "cheese": {
         "file": "cheeses.json",
         "serving": Fraction(1, 2),
         "unit": "ounces",
-        "pattern": r"shredded cheese|shredded cheddar|shredded mexican"
     }
 }
 
@@ -65,12 +61,6 @@ def load_products():
             if product.get("unit") != recipe["unit"]:
                 continue
 
-            if not re.search(
-                recipe["pattern"],
-                product.get("name", ""),
-                re.IGNORECASE
-            ):
-                continue
 
             try:
                 units = Fraction(str(product["units"]))

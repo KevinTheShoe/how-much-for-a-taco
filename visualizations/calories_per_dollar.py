@@ -1,6 +1,5 @@
 from palette import (
     GRID,
-    LAVENDER,
     PURPLE,
 )
 
@@ -33,12 +32,6 @@ data["calories_per_dollar"] = (
     data["item_total_calories"] / data["item_price"]
 )
 
-hover = alt.selection_point(
-    fields=["item_name"],
-    on="pointerover",
-    clear="pointerout",
-    empty=False
-)
 
 bars = alt.Chart(data).mark_bar(
     cornerRadiusEnd=4
@@ -52,22 +45,8 @@ bars = alt.Chart(data).mark_bar(
         title=None,
         sort="-x"
     ),
-    color=alt.condition(
-        hover,
-        alt.value(LAVENDER),
-        alt.value(PURPLE)
-    ),
-    tooltip=[
-        alt.Tooltip("item_name:N", title="Item"),
-        alt.Tooltip("item_price:Q", title="Price", format="$.2f"),
-        alt.Tooltip("item_total_calories:Q", title="Calories"),
-        alt.Tooltip(
-            "calories_per_dollar:Q",
-            title="Calories per dollar",
-            format=".1f"
-        )
-    ]
-).add_params(hover)
+    color=alt.value(PURPLE),
+)
 
 labels = alt.Chart(data).mark_text(
     align="left",
