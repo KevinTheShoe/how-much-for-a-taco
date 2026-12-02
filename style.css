@@ -3,7 +3,7 @@
 	--card: #eee;
 	--text: #333;
 	--muted: #666;
-	--coupon: #d9a441;
+	--highlight: #ede;
 	--border: #ccc;
 }
 
@@ -96,12 +96,22 @@ td {
 	margin-top: auto;
 }
 
-.picker-active {
+.picker-active-row {
 	position: relative;
 	background: var(--bg);
 	border-left: 1px solid var(--border);
 	box-shadow: 2px 0 0 var(--bg);
 	z-index: 1;
+}
+
+.highlight {
+	background: var(--highlight);
+}
+
+#picker-summary {
+	max-width: 800px;
+	margin: 30px auto 0;
+	text-align: center;
 }
 
 
