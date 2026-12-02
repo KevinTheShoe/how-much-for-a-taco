@@ -10,14 +10,16 @@
 * { box-sizing: border-box; }
 
 body {
+	background: var(--bg);
 	font: 18px/1.6 Calibri,system-ui,sans-serif;
 	color: var(--text);
-	margin: 40px;
+	margin: 40px 0px;
 }
 
 body > * {
 	max-width: 800px;
 	margin-inline: auto;
+	padding-inline: 40px;
 }
 
 img {
@@ -27,12 +29,7 @@ img {
 }
 
 table {
-	max-width: 1200px;
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-}
-tbody, thead, tfoot, tr {
-	display: contents;
+	border-collapse: collapse;
 }
 th {
 	padding: 10px;
@@ -41,18 +38,34 @@ th {
 td {
 	padding: 10px;
 	border-top: 1px solid var(--border);
-	font-variant-numeric: tabular-nums;
 }
 
-.picker-section {
-	font-size: 14px;
-	display: flex;
+.grey-section {
+	max-width: 100%;
+	background: var(--card);
+	padding-block: 20px;
+}
+
+.two-col {
+	max-width: 1200px;
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: auto 1fr;
+}
+
+.cards {
+	background: var(--bg);
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	grid-template-rows: min-content;
 	gap: 10px;
-	overflow: auto;
-	scrollbar-width: none;
-	mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
+	padding: 10px;
+	contain: size;
+	overflow-y: auto;
+	scrollbar-width: thin;
 }
 .card {
+	font-size: 14px;
 	background: var(--card);
 	padding: 10px;
 	display: flex;
@@ -79,4 +92,8 @@ td {
 	color: var(--muted);
 	font-size: 12px;
 	margin-top: auto;
+}
+
+.picker-active {
+	background: var(--bg);
 }
