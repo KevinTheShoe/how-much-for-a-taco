@@ -1,0 +1,802 @@
+[
+  {
+    "id": 7236,
+    "name": "Kroger® 80/20 Ground Beef Roll 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097971",
+    "price": 4.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 3519,
+    "name": "Kroger® 80/20 Ground Beef Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096972",
+    "price": 7.29,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2769,
+    "name": "Ground Beef and Pork Blend, 80% Lean/20% Fat",
+    "image": "https://www.kroger.com/product/images/medium/front/0002718256550",
+    "price": 8.0,
+    "ounces": 32,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 7223,
+    "name": "Kroger® 73/27 Ground Beef Roll 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097920",
+    "price": 6.79,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 7324,
+    "name": "Kroger® 93/7 Ground Beef Roll 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097975",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 4787,
+    "name": "Kroger® 93/7 Ground Beef Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096920",
+    "price": 9.49,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 18912,
+    "name": "Kroger® 75/25 Ground Beef Tray",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111065648",
+    "price": 12.0,
+    "ounces": 36,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2726,
+    "name": "Kroger® 80/20 Ground Beef Roll 3 LB (Limit 2 at sale price)",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097972",
+    "price": 19.79,
+    "ounces": 48,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 7238,
+    "name": "Kroger® 93/7 Lean Fresh Ground Turkey - 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096874",
+    "price": 5.49,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 7235,
+    "name": "Kroger® 85/15 Fresh Ground Turkey Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096875",
+    "price": 4.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 28400,
+    "name": "Perdue® NAE Tray Pack Ground Chicken Breast Meat",
+    "image": "https://www.kroger.com/product/images/medium/front/0007274506328",
+    "price": 5.49,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2738,
+    "name": "KrogerÂ® Ground Pork",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097275",
+    "price": 3.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2743,
+    "name": "Cacique® Beef Chorizo",
+    "image": "https://www.kroger.com/product/images/medium/front/0007456200508",
+    "price": 1.99,
+    "ounces": 9,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2739,
+    "name": "Cacique® Gluten Free Pork Chorizo",
+    "image": "https://www.kroger.com/product/images/medium/front/0007456200509",
+    "price": 1.99,
+    "ounces": 9,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 28252,
+    "name": "Kroger® Boneless Pork Shoulder Butt Carnitas",
+    "image": "https://www.kroger.com/product/images/medium/front/0021864800000",
+    "price": 4.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2784,
+    "name": "Kroger® Seasoned Pork Carnitas",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096713",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2859,
+    "name": "Kroger® Beef Barbacoa",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096715",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 3518,
+    "name": "Kroger® Traditional Refried Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111086503",
+    "price": 1.19,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 1721,
+    "name": "Rosarita Traditional Refried Beans Canned Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0004430010632",
+    "price": 1.89,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 19199,
+    "name": "Old El Paso™ Traditional Refried Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0004600082121",
+    "price": 2.49,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 1762,
+    "name": "Bush's Black Beans 15 oz",
+    "image": "https://www.kroger.com/product/images/medium/front/0003940001880",
+    "price": 1.25,
+    "ounces": 15,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 19200,
+    "name": "Kroger® Pinto Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111089681",
+    "price": 1.19,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 16916,
+    "name": "Kroger Black Bean Each",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111012114",
+    "price": 1.0,
+    "ounces": 15.5,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 19247,
+    "name": "Bush's Pinto Beans 16 oz",
+    "image": "https://www.kroger.com/product/images/medium/front/0003940001810",
+    "price": 1.69,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 19315,
+    "name": "Goya® Refried Pinto Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0004133102901",
+    "price": 2.29,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 16955,
+    "name": "Rosarita Low Fat Refried Black Beans Canned Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0004430010724",
+    "price": 1.89,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 34453,
+    "name": "Beyond Beef® Plant Based Ground",
+    "image": "https://www.kroger.com/product/images/medium/front/0081005729076",
+    "price": 4.99,
+    "ounces": 12,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 2783,
+    "name": "CaciqueÂ® Soy Chorizo",
+    "image": "https://www.kroger.com/product/images/medium/front/0007456206205",
+    "price": 2.29,
+    "ounces": 9,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 870,
+    "name": "Hand Trimmed Boneless Skinless Chicken Breast - 2 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960129763?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 9.98,
+    "ounces": 32,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 36317,
+    "name": "365 80/20 Ground Beef, 16oz",
+    "image": "https://m.media-amazon.com/images/I/61EYd5FuFtL.jpg",
+    "price": 7.49,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 53156,
+    "name": "365 80/20 Ground Beef, 16oz",
+    "image": "https://m.media-amazon.com/images/I/61EYd5FuFtL.jpg",
+    "price": 7.49,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 41714,
+    "name": "Whole Foods Ground Chicken, 16oz",
+    "image": "https://m.media-amazon.com/images/I/81ZzmlYkYqL.jpg",
+    "price": 7.49,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 41701,
+    "name": "Roasted Shredded Chicken, 8oz",
+    "image": "https://m.media-amazon.com/images/I/81iQNUkiM-L.jpg",
+    "price": 8.19,
+    "ounces": 8,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 6902,
+    "name": "Gardein Plant-Based Ground Be'f, Frozen Meat Alternative",
+    "image": "https://www.kroger.com/product/images/medium/front/0084223400098",
+    "price": 5.79,
+    "ounces": 13.7,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 6815,
+    "name": "Chicken For Taco Meat Service Case - 1.25 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/970467778?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 7.49,
+    "ounces": 20,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 856,
+    "name": "93% Lean 7% Fat Ground Beef - 1 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960136572?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 10.49,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 13088,
+    "name": "85% Lean 15% Fat Ground Beef - 1.25 lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/288100056?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 9.36,
+    "ounces": 20,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 2505,
+    "name": "Ground Beef And Pork Blend 80% Lean 20% Fat - 32 OZ",
+    "image": "https://images.albertsons-media.com/is/image/ABS/971245775?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 8.99,
+    "ounces": 32,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 13219,
+    "name": "Butterball 85% Lean 15% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/970115631?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.49,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 13232,
+    "name": "Butterball 93% Lean 7% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960157363?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 1071,
+    "name": "Open Nature Ground Chicken - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960244315?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 6.99,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 896,
+    "name": "Open Nature 80% Lean 20% Fat Ground Pork - 16 oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960290117?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 990,
+    "name": "Del Real Foods Slow Cooked Pork Carnitas - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/188650344?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.59,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 1000,
+    "name": "Del Real Beef Barbacoa - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960076450?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.99,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 857,
+    "name": "Chef Counter Carne Asada 16 Oz - 16 OZ",
+    "image": "https://images.albertsons-media.com/is/image/ABS/971273865?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.99,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 19338,
+    "name": "Bush's Black Beans - 15 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/124150102?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 1.69,
+    "ounces": 15,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 1233,
+    "name": "KrogerÂ® 80/20 Ground Beef Roll 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097971",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1237,
+    "name": "KrogerÂ® 80/20 Ground Beef Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096972",
+    "price": 8.49,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1239,
+    "name": "Tyson Ground 80% Lean/20% Fat Beef & Pork",
+    "image": "https://www.kroger.com/product/images/medium/front/0002718256550",
+    "price": 8.0,
+    "ounces": 32,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1217,
+    "name": "KrogerÂ® 73/27 Ground Beef Roll 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097920",
+    "price": 6.49,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1236,
+    "name": "KrogerÂ® 93/7 Ground Beef Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096920",
+    "price": 11.49,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1230,
+    "name": "KrogerÂ® 80/20 Ground Beef Roll 3 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097972",
+    "price": 17.97,
+    "ounces": 48,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1229,
+    "name": "KrogerÂ® 85/15 Fresh Ground Turkey Tray 1 LB",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111096875",
+    "price": 4.99,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1271,
+    "name": "KrogerÂ® Ground Pork",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111097275",
+    "price": 3.99,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 314,
+    "name": "Rosarita Traditional Refried Beans",
+    "image": "https://www.kroger.com/product/images/medium/front/0004430010632",
+    "price": 1.5,
+    "ounces": 16,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 1604,
+    "name": "Bush's Black Beans 15 oz",
+    "image": "https://www.kroger.com/product/images/medium/front/0003940001880",
+    "price": 1.25,
+    "ounces": 15,
+    "store": "King Soopers Gun Barrel"
+  },
+  {
+    "id": 10553,
+    "name": "Hand Trimmed Boneless Skinless Chicken Breast - 2 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960129763?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 9.98,
+    "ounces": 32,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 55227,
+    "name": "Whole Foods Ground Chicken, 16oz",
+    "image": "https://m.media-amazon.com/images/I/81ZzmlYkYqL.jpg",
+    "price": 7.49,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 53215,
+    "name": "Roasted Shredded Chicken, 8oz",
+    "image": "https://m.media-amazon.com/images/I/81iQNUkiM-L.jpg",
+    "price": 8.19,
+    "ounces": 8,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 8349,
+    "name": "Chicken For Taco Meat Service Case - 1.25 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/970467778?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 7.49,
+    "ounces": 20,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 12063,
+    "name": "93% Lean 7% Fat Ground Beef - 1 Lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960136572?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 10.49,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 13148,
+    "name": "85% Lean 15% Fat Ground Beef - 1.25 lb",
+    "image": "https://images.albertsons-media.com/is/image/ABS/288100056?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 9.36,
+    "ounces": 20,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 10328,
+    "name": "Ground Beef And Pork Blend 80% Lean 20% Fat - 32 OZ",
+    "image": "https://images.albertsons-media.com/is/image/ABS/971245775?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 8.99,
+    "ounces": 32,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 13154,
+    "name": "Butterball 85% Lean 15% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/970115631?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.49,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 13181,
+    "name": "Butterball 93% Lean 7% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960157363?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 8309,
+    "name": "Open Nature Ground Chicken - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960244315?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 6.99,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 10274,
+    "name": "Open Nature 80% Lean 20% Fat Ground Pork - 16 oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960290117?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 10272,
+    "name": "Del Real Foods Slow Cooked Pork Carnitas - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/188650344?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.59,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 12236,
+    "name": "Del Real Beef Barbacoa - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960076450?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.99,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 12046,
+    "name": "Chef Counter Carne Asada 16 Oz - 16 OZ",
+    "image": "https://images.albertsons-media.com/is/image/ABS/971273865?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 13.99,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 19438,
+    "name": "Amy's Traditional Refried Beans - 15.4 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/127100254?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 4.99,
+    "ounces": 15.4,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 1154,
+    "name": "Cacique Beef Chorizo - 9 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960021864?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 1.5,
+    "ounces": 9,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 51934,
+    "name": "Ground Beef 85% Lean/15% Fat",
+    "image": "https://m.media-amazon.com/images/I/61AbBq7qoxL.jpg",
+    "price": 7.1,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 51935,
+    "name": "Ground Beef 93% Lean/7% Fat",
+    "image": "https://m.media-amazon.com/images/I/61XXD4LhV7L.jpg",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 44805,
+    "name": "Ancient Blend Pasture Raised Ground Chicken",
+    "image": "https://m.media-amazon.com/images/I/71cKCo7PXvL.jpg",
+    "price": 6.99,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 28273,
+    "name": "Kroger® 90/10 Natural Ground Pork Pack BIG DEAL!",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111069647",
+    "price": 10.0,
+    "ounces": 48,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 22774,
+    "name": "Open Nature 93% Lean 7% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960100469?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 6.49,
+    "ounces": 16,
+    "store": "Safeway Arapahoe"
+  },
+  {
+    "id": 40521,
+    "name": "Organic Refried Beans, 16oz",
+    "image": "https://m.media-amazon.com/images/I/712J2q1rKmL.jpg",
+    "price": 1.49,
+    "ounces": 16,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 40468,
+    "name": "Unsalted Black Beans, 15oz",
+    "image": "https://m.media-amazon.com/images/I/51zT6SXgshL.jpg",
+    "price": 1.09,
+    "ounces": 15,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 38007,
+    "name": "Plant-Based Chorizo, 10oz",
+    "image": "https://m.media-amazon.com/images/I/81GPnmDX4iL.jpg",
+    "price": 8.99,
+    "ounces": 10,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 36574,
+    "name": "Plant-Based Ground Beef, 10oz",
+    "image": "https://m.media-amazon.com/images/I/81nxVBN5wVL.jpg",
+    "price": 8.99,
+    "ounces": 10,
+    "store": "Whole Foods Pearl"
+  },
+  {
+    "id": 32862,
+    "name": "Perdue® Harvestland® Individually Wrapped Boneless Skinless Chicken Breast",
+    "image": "https://www.kroger.com/product/images/medium/front/0007274554618",
+    "price": 11.0,
+    "ounces": 36,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 32941,
+    "name": "Perdue ® RESERVE™ Frozen Boneless Skinless Chicken Breast",
+    "image": "https://www.kroger.com/product/images/medium/front/0007274566629",
+    "price": 10.0,
+    "ounces": 18,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 52451,
+    "name": "Del Real™ Foods Pollo Deshebrado Shredded Chicken",
+    "image": "https://www.kroger.com/product/images/medium/front/0082979302293",
+    "price": 11.99,
+    "ounces": 15,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 7215,
+    "name": "KrogerÂ® Finely Diced Beef Taco Meat",
+    "image": "https://www.kroger.com/product/images/medium/front/0020974500000",
+    "price": 15.98,
+    "ounces": 32,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 28276,
+    "name": "Kroger® Chorizo Ground Sausage",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111060556",
+    "price": 3.69,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 4791,
+    "name": "JENNIE-O All Natural* 93% Lean/7% Fat Fresh Ground Turkey",
+    "image": "https://www.kroger.com/product/images/medium/front/0004222230200",
+    "price": 6.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 21773,
+    "name": "Simple Truth® Natural 93/7 Ground Turkey Tray",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111066275",
+    "price": 5.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 35478,
+    "name": "Simple Truth® 85/15 Natural Grass Fed Angus Ground Beef - 1 LB Pack",
+    "image": "https://www.kroger.com/product/images/medium/front/0001111067478",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "King Soopers 30th St"
+  },
+  {
+    "id": 19598,
+    "name": "Bush's Black Beans - 15 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/124150102?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 1.69,
+    "ounces": 15,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 19679,
+    "name": "Amy's Traditional Refried Beans - 15.4 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/127100254?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 4.99,
+    "ounces": 15.4,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 12163,
+    "name": "Cacique Beef Chorizo - 9 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960021864?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 1.5,
+    "ounces": 9,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 57279,
+    "name": "Ground Beef 85% Lean/15% Fat",
+    "image": "https://m.media-amazon.com/images/I/61AbBq7qoxL.jpg",
+    "price": 7.1,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 57280,
+    "name": "Ground Beef 93% Lean/7% Fat",
+    "image": "https://m.media-amazon.com/images/I/61XXD4LhV7L.jpg",
+    "price": 8.99,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 53247,
+    "name": "Ancient Blend Pasture Raised Ground Chicken",
+    "image": "https://m.media-amazon.com/images/I/71cKCo7PXvL.jpg",
+    "price": 6.99,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 23260,
+    "name": "Open Nature 93% Lean 7% Fat Ground Turkey - 16 Oz",
+    "image": "https://images.albertsons-media.com/is/image/ABS/960100469?$grid-product-card-mobile$&defaultImage=Not_Available",
+    "price": 6.49,
+    "ounces": 16,
+    "store": "Safeway 28th St"
+  },
+  {
+    "id": 47384,
+    "name": "Organic Refried Beans, 16oz",
+    "image": "https://m.media-amazon.com/images/I/712J2q1rKmL.jpg",
+    "price": 1.49,
+    "ounces": 16,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 54300,
+    "name": "Unsalted Black Beans, 15oz",
+    "image": "https://m.media-amazon.com/images/I/51zT6SXgshL.jpg",
+    "price": 1.09,
+    "ounces": 15,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 53220,
+    "name": "Plant-Based Chorizo, 10oz",
+    "image": "https://m.media-amazon.com/images/I/81GPnmDX4iL.jpg",
+    "price": 9.29,
+    "ounces": 10,
+    "store": "Whole Foods Alpine"
+  },
+  {
+    "id": 57353,
+    "name": "Plant-Based Ground Beef, 10oz",
+    "image": "https://m.media-amazon.com/images/I/81nxVBN5wVL.jpg",
+    "price": 9.29,
+    "ounces": 10,
+    "store": "Whole Foods Alpine"
+  }
+]
