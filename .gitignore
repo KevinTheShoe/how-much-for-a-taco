@@ -1,0 +1,40 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# VS Code
+.vscode/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Node dependencies
+node_modules/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Local raw data
+data/raw/
+
+# Python build files
+build/
+dist/
+*.egg-info/

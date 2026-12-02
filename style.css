@@ -103,3 +103,54 @@ td {
 	box-shadow: 2px 0 0 var(--bg);
 	z-index: 1;
 }
+
+
+/* Grocery cost visualizations */
+
+.grocery-visualizations {
+    max-width: 1200px;
+    margin-block: 60px;
+}
+
+.grocery-visualizations h2,
+.grocery-visualizations p {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.grocery-visualizations figure {
+    margin: 40px 0;
+}
+
+.grocery-visualizations img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+
+
+.interactive-chart {
+    margin: 40px auto;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.chart-note {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* Calories per dollar visualization */
+
+.calorie-visualizations {
+    max-width: 1200px;
+    margin-block: 60px;
+}
+
+.calorie-visualizations h2,
+.calorie-visualizations p {
+    max-width: 800px;
+    margin-inline: auto;
+}
