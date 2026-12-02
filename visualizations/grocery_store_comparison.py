@@ -1,3 +1,15 @@
+from palette import (
+    COST_GRADIENT,
+    FOOTNOTE,
+    GRID,
+    INGREDIENT_COLORS,
+    LAVENDER,
+    MUTED_TEXT,
+    OUTLINE,
+    PURPLE,
+    TEXT,
+)
+
 # Grocery ingredient cost analysis
 # Generates interactive Altair visualizations.
 
@@ -246,15 +258,15 @@ def save_chart(chart, filename, label_size=10):
             labelFontSize=label_size,
             titleFontSize=12,
             labelLimit=350,
-            gridColor="#eeeeee",
-            domainColor="#333333"
+            gridColor=GRID,
+            domainColor=TEXT
         )
         .configure_title(
             fontSize=15,
             fontWeight="bold",
             anchor="start",
             subtitleFontSize=10,
-            subtitleColor="#555555"
+            subtitleColor=MUTED_TEXT
         )
         .configure_legend(
             labelFontSize=9
@@ -275,7 +287,7 @@ comparison = pd.DataFrame({
     "store": store_names,
     "cost": totals.values,
     "color": [
-        "#2a9d8f" if i == 0 else "#c9c9c9"
+        PURPLE if i == 0 else LAVENDER
         for i in range(len(totals))
     ]
 })
@@ -340,7 +352,7 @@ if (estimated > 0).any():
         ]
     })).mark_text(
         align="left",
-        color="#777777",
+        color=FOOTNOTE,
         fontSize=9
     ).encode(
         x=alt.value(0),
@@ -422,7 +434,7 @@ cells = base.mark_rect().encode(
     color=alt.Color(
         "cost:Q",
         scale=alt.Scale(
-            scheme="blues",
+            range=COST_GRADIENT,
             domain=[
                 float(heat.values.min()),
                 float(heat.values.max())
@@ -440,7 +452,7 @@ outlines = base.transform_filter(
     alt.datum.cheapest
 ).mark_rect(
     fillOpacity=0,
-    stroke="#191919",
+    stroke=OUTLINE,
     strokeWidth=1.5
 )
 
@@ -451,9 +463,9 @@ labels = base.transform_filter(
 ).encode(
     text=alt.Text("cost:Q", format="$.2f"),
     color=alt.condition(
-        alt.datum.cost > threshold,
+        alt.datum.cost > float(threshold),
         alt.value("white"),
-        alt.value("#191919")
+        alt.value(OUTLINE)
     )
 )
 
@@ -465,9 +477,9 @@ best_labels = base.transform_filter(
 ).encode(
     text=alt.Text("cost:Q", format="$.2f"),
     color=alt.condition(
-        alt.datum.cost > threshold,
+        alt.datum.cost > float(threshold),
         alt.value("white"),
-        alt.value("#191919")
+        alt.value(OUTLINE)
     )
 )
 
@@ -509,14 +521,7 @@ ingredient_groups = {
     "Veggies": ["lettuce", "tomato", "onions"]
 }
 
-group_colors = [
-    "#257de0",
-    "#f47230",
-    "#00b894",
-    "#f2a600",
-    "#ee7fac",
-    "#008a17"
-]
+group_colors = INGREDIENT_COLORS
 
 store = totals.index[0]
 

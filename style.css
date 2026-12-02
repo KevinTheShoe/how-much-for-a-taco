@@ -154,3 +154,424 @@ td {
     max-width: 800px;
     margin-inline: auto;
 }
+
+/* Break-even final layout */
+
+#break-even-section {
+    --be-primary: #36399a;
+    --be-secondary: #a77bca;
+    --be-border: #e1dce9;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 60px auto;
+    box-sizing: border-box;
+}
+
+#break-even-section h2 {
+    margin-bottom: 12px;
+}
+
+#break-even-section .be-introduction {
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+#break-even-section .break-even-strategies {
+    display: flex;
+    gap: 0;
+    margin: 22px 0;
+}
+
+#break-even-section .break-even-strategies button {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid var(--be-primary);
+    background: white;
+    color: var(--be-primary);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#break-even-section .break-even-strategies button:first-child {
+    border-radius: 7px 0 0 7px;
+}
+
+#break-even-section .break-even-strategies button:last-child {
+    border-radius: 0 7px 7px 0;
+    border-left: none;
+}
+
+#break-even-section .break-even-strategies button.active {
+    background: var(--be-primary);
+    color: white;
+}
+
+#break-even-section .break-even-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--be-border);
+    border-radius: 8px;
+    margin: 24px 0;
+    padding: 18px 0;
+}
+
+#break-even-section .break-even-stats > div {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding: 4px 10px;
+}
+
+#break-even-section .break-even-stats > div + div {
+    border-left: 1px solid var(--be-border);
+}
+
+#break-even-section .break-even-stats span {
+    color: #555;
+    font-size: 13px;
+}
+
+#break-even-section .break-even-stats strong {
+    color: var(--be-primary);
+    font-size: 28px;
+}
+
+#break-even-section .be-main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+#break-even-section .be-chart-panel {
+    min-width: 0;
+    padding: 16px 8px 8px 0;
+}
+
+#break-even-section .be-time-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#break-even-section .be-time-toggle input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--be-primary);
+    cursor: pointer;
+}
+
+#break-even-section .be-time-note {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 7px 0 20px;
+}
+
+#break-even-chart {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+#break-even-section .break-even-quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+#break-even-input {
+    width: 75px;
+    padding: 8px;
+    border: 1px solid var(--be-secondary);
+    border-radius: 6px;
+    color: var(--be-primary);
+    background: white;
+    text-align: center;
+    font: inherit;
+}
+
+#break-even-input:focus {
+    outline: 2px solid var(--be-secondary);
+    outline-offset: 2px;
+}
+
+#break-even-description {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#break-even-section .be-shopping-panel {
+    border: 1px solid var(--be-border);
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 0;
+    background: white;
+}
+
+#break-even-section .be-shopping-panel h3 {
+    color: var(--be-primary);
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+#break-even-basket-description {
+    color: #666;
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+#break-even-basket {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#break-even-section .be-ingredient {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #ece9f0;
+}
+
+#break-even-section .be-ingredient-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#break-even-section .be-ingredient-info strong {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#break-even-section .be-ingredient-detail,
+#break-even-section .be-ingredient-store {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#break-even-section .be-ingredient-price {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#break-even-section .be-cost-summary {
+    padding-top: 12px;
+}
+
+#break-even-section .be-cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+}
+
+#break-even-section [hidden] {
+    display: none !important;
+}
+
+#break-even-section .be-cost-row strong {
+    white-space: nowrap;
+}
+
+#break-even-section .be-savings-row {
+    border-top: 1px solid var(--be-border);
+    margin-top: 8px;
+    padding-top: 15px;
+    color: var(--be-primary);
+    font-weight: bold;
+}
+
+#break-even-savings {
+    font-size: 20px;
+}
+
+#break-even-section .be-methodology {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 24px;
+}
+
+@media (max-width: 750px) {
+    #break-even-section .be-main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #break-even-section .break-even-stats strong {
+        font-size: 22px;
+    }
+
+    #break-even-section .break-even-stats span {
+        font-size: 11px;
+    }
+
+    #break-even-section .be-chart-panel {
+        padding-right: 0;
+    }
+}
+
+
+/* Break-even compact layout */
+#break-even-section .be-main-layout {
+    margin-top: 20px;
+}
+
+#break-even-section .be-chart-panel {
+    padding-top: 8px;
+}
+
+#break-even-section .be-shopping-panel {
+    background: #faf9fd;
+}
+
+#break-even-section .be-savings-row {
+    background: #eee9f8;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+
+/* Break-even graph navigation */
+#be-reset-view {
+    padding: 8px 12px;
+    border: 1px solid #36399a;
+    border-radius: 6px;
+    background: white;
+    color: #36399a;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#be-reset-view:hover {
+    background: #f0eaf7;
+}
+
+#break-even-chart canvas,
+#break-even-chart svg {
+    cursor: grab;
+}
+
+#break-even-chart canvas:active,
+#break-even-chart svg:active {
+    cursor: grabbing;
+}
+
+
+/* Break-even dual tooltips */
+
+#break-even-chart .be-simple-tooltip {
+    position: absolute;
+    z-index: 12;
+    pointer-events: none;
+    background: white;
+    border: 1px solid #d9d9df;
+    border-radius: 6px;
+    box-shadow: none;
+    padding: 10px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    min-width: 150px;
+    color: #222;
+}
+
+#break-even-chart .be-simple-tooltip > strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+#break-even-chart .be-simple-tooltip > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+#break-even-chart .be-cheaper-label {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    padding: 7px 11px;
+    background: #e9dff2;
+    color: #36399a;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#break-even-chart .be-cheaper-arrow {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+}
+
+
+/* Hide duplicate break-even annotation */
+#break-even-chart .be-cheaper-label,
+#break-even-chart .be-cheaper-arrow {
+    display: none !important;
+}
+
+
+/* Break-even filling dropdown */
+
+#break-even-section .be-chart-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#break-even-section .be-chart-controls .be-time-toggle {
+    margin: 0;
+}
+
+#break-even-section .be-filling-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#break-even-section #be-filling-type {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 145px;
+    cursor: pointer;
+}
+
+#break-even-section #be-filling-type:focus {
+    outline: 2px solid #a77bca;
+    outline-offset: 1px;
+}
+

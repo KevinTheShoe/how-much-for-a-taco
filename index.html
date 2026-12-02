@@ -7,9 +7,9 @@
 		<title>How Much For A Taco?</title>
 		<link rel="stylesheet" href="style.css">
 
-<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
 </head>
 	<body>
 		<h1>How Much For A Taco?</h1>
@@ -69,12 +69,163 @@
 			</div>
 		</div>
 
-		<p>Cumulative cost and cost per taco here, next to cost of basic taco from taco bell.</p>
+		<section id="break-even-section">
+    <h2>How many tacos make cooking worth it?</h2>
+
+    <p class="be-introduction">
+        If you're only craving a taco or two, eating out
+        might actually be cheaper. Making tacos at home
+        means buying entire packages of ingredients,
+        even if you only need a fraction of each.
+        But as you make more tacos, that upfront cost
+        is spread across more servings. So how many
+        tacos does it take for cooking at home to pay off?
+    </p>
+
+    <div class="break-even-strategies">
+        <button type="button"
+                data-strategy="overall"
+                class="active"
+                aria-pressed="true">
+            Cheapest overall
+        </button>
+
+        <button type="button"
+                data-strategy="single"
+                aria-pressed="false">
+            Cheapest single store
+        </button>
+    </div>
+
+    <div class="be-main-layout">
+
+        <div class="be-chart-panel">
+
+            <div class="be-chart-controls">
+
+                <label class="be-time-toggle">
+                    <input type="checkbox" id="be-include-time">
+                    <span>Include preparation time</span>
+                </label>
+
+                <div class="be-filling-control">
+                    <label for="be-filling-type">
+                        Type of filling
+                    </label>
+
+                    <select id="be-filling-type">
+                        <option value="ground_beef" selected>
+                            Ground beef
+                        </option>
+                        <option value="any_meat">
+                            Any meat
+                        </option>
+                        <option value="vegetarian">
+                            Vegetarian
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p class="be-time-note">
+                Estimated 10 minutes per batch + 30 seconds
+                per taco, valued at $16.82 per hour.
+            </p>
+
+            <div id="break-even-chart"></div>
+
+<p class="be-methodology">
+        Costs include entire grocery packages. Serving sizes and
+        preparation times are estimated. Preparation
+        time represents the estimated value of your time,
+        not an additional checkout expense.
+        Taxes and travel costs are excluded.
+    </p>
+
+            <div class="break-even-quantity-control">
+                <label for="break-even-input">
+                    Number of tacos
+                </label>
+
+                <input id="break-even-input"
+                       type="number"
+                       min="1"
+                       max="100"
+                       value="5"
+                       step="1">
+            </div>
+
+            
+        </div>
+
+        <aside class="be-shopping-panel">
+
+            <h3>What you'll need</h3>
+
+            <p id="break-even-basket-description"></p>
+
+            <ul id="break-even-basket"></ul>
+
+            <div class="be-cost-summary">
+
+                <div class="be-cost-row">
+                    <span>Total grocery cost</span>
+                    <strong id="be-grocery-total">—</strong>
+                </div>
+
+                <div class="be-cost-row"
+                     id="be-time-row" hidden>
+                    <span id="be-time-label">
+                        Preparation time
+                    </span>
+                    <strong id="be-time-cost">—</strong>
+                </div>
+
+                <div class="be-cost-row"
+                     id="be-adjusted-row" hidden>
+                    <span>Homemade cost including time</span>
+                    <strong id="be-adjusted-total">—</strong>
+                </div>
+
+                <div class="be-cost-row">
+                    <span>Taco Bell total</span>
+                    <strong id="be-restaurant-total">—</strong>
+                </div>
+
+                <div class="be-cost-row be-savings-row">
+                    <span id="break-even-savings-label">
+                        Total savings
+                    </span>
+                    <strong id="break-even-savings">—</strong>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    
+</section>
+
+<p>Cumulative cost and cost per taco here, next to cost of basic taco from taco bell.</p>
 
 
 
 
 
+
+
+<section class="calorie-visualizations">
+    <h2>Getting the most for your money</h2>
+    <p>
+        Which Taco Bell menu items provide the most
+        calories for each dollar spent?
+    </p>
+    <div class="interactive-chart"
+         id="calories-per-dollar"></div>
+</section>
 
 <section class="grocery-visualizations">
     <h2>Where should you buy your ingredients?</h2>
@@ -103,10 +254,19 @@
 
 
 
-		<script type="module" src="index.js"></script>
+		
+
+
+
+
+
+<script type="module" src="index.js"></script>
 
 <script>
     const groceryCharts = {
+
+        "calories-per-dollar":
+            "calories_per_dollar.json",
         "grocery-store-comparison":
             "grocery_store_comparison.json",
         "menu-item-cost-heatmap":
@@ -123,5 +283,6 @@
         ).catch(console.error);
     });
 </script>
+<script type="module" src="visualizations/break_even_analysis.js"></script>
 </body>
 </html>
