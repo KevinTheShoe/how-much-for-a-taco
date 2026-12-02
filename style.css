@@ -533,3 +533,45 @@ td {
 #break-even-chart .be-cheaper-arrow {
     display: none !important;
 }
+
+
+/* Break-even filling dropdown */
+
+#break-even-section .be-chart-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#break-even-section .be-chart-controls .be-time-toggle {
+    margin: 0;
+}
+
+#break-even-section .be-filling-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#break-even-section #be-filling-type {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 145px;
+    cursor: pointer;
+}
+
+#break-even-section #be-filling-type:focus {
+    outline: 2px solid #a77bca;
+    outline-offset: 1px;
+}
+

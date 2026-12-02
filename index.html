@@ -101,10 +101,32 @@
 
         <div class="be-chart-panel">
 
-            <label class="be-time-toggle">
-                <input type="checkbox" id="be-include-time">
-                <span>Include preparation time</span>
-            </label>
+            <div class="be-chart-controls">
+
+                <label class="be-time-toggle">
+                    <input type="checkbox" id="be-include-time">
+                    <span>Include preparation time</span>
+                </label>
+
+                <div class="be-filling-control">
+                    <label for="be-filling-type">
+                        Type of filling
+                    </label>
+
+                    <select id="be-filling-type">
+                        <option value="ground_beef" selected>
+                            Ground beef
+                        </option>
+                        <option value="any_meat">
+                            Any meat
+                        </option>
+                        <option value="vegetarian">
+                            Vegetarian
+                        </option>
+                    </select>
+                </div>
+
+            </div>
 
             <p class="be-time-note">
                 Estimated 10 minutes per batch + 30 seconds

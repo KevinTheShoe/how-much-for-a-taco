@@ -105,6 +105,7 @@ def load_products():
 
         ingredients[ingredient] = products
 
+
     return ingredients
 
 
@@ -261,8 +262,66 @@ def optimize_recipe(ingredients, store=None):
     return results
 
 
-def optimize():
+
+def filling_matches(product, filling_type):
+    name = product["name"].lower()
+
+    vegetarian = any(word in name for word in (
+        "bean",
+        "plant-based",
+        "plant based",
+        "soy chorizo",
+        "meat alternative",
+        "beyond beef",
+        "gardein"
+    ))
+
+    meat = not vegetarian and any(
+        word in name for word in (
+            "beef", "pork", "chicken", "turkey",
+            "chorizo", "carnitas", "barbacoa",
+            "carne asada", "sausage"
+        )
+    )
+
+    if filling_type == "vegetarian":
+        return vegetarian
+
+    if filling_type == "any_meat":
+        return meat
+
+    if filling_type == "ground_beef":
+        return (
+            meat
+            and "ground beef" in name
+            and not any(word in name for word in (
+                "pork", "chicken", "turkey", "blend"
+            ))
+        )
+
+    if filling_type == "ground_turkey":
+        return (
+            meat
+            and "ground turkey" in name
+            and not any(word in name for word in (
+                "pork", "chicken", "beef", "blend"
+            ))
+        )
+
+    raise ValueError(f"Unknown filling type: {filling_type}")
+
+
+def optimize(filling_type="ground_beef"):
     ingredients = load_products()
+
+    ingredients["filling"] = [
+        product for product in ingredients["filling"]
+        if filling_matches(product, filling_type)
+    ]
+
+    if not ingredients["filling"]:
+        raise ValueError(f"No fillings for {filling_type}")
+
 
     stores = sorted({
         product["store"]
@@ -348,23 +407,61 @@ def optimize():
     }
 
 
+
 if __name__ == "__main__":
-    result = optimize()
+    filling_types = [
+        "ground_beef",
+        "ground_turkey",
+        "any_meat",
+        "vegetarian"
+    ]
+
+    products = load_products()["filling"]
+
+    print("\nGround turkey availability:")
+
+    for chain in CHAINS:
+        turkey = [
+            product for product in products
+            if product["chain"] == chain
+            and filling_matches(product, "ground_turkey")
+        ]
+
+        print(f"\n{chain}: {len(turkey)} products")
+
+        for product in turkey:
+            print(
+                f"  {product['name']} | "
+                f"{product['store']} | "
+                f"${product['price_cents'] / 100:.2f}"
+            )
+
+    results = {}
+
+    for filling_type in filling_types:
+        result = optimize(filling_type)
+        results[filling_type] = result
+
+        print(f"\n=== {filling_type.upper()} ===")
+        print("Available chains:", list(result["by_chain"]))
+
+        for n in [1, 5, 10, 20, 50, 100]:
+            overall = result["overall"][n]
+            single = result["single"][n]
+
+            print(
+                f"{n:3} tacos | "
+                f"Overall: ${overall['cost']:.2f} | "
+                f"Single: ${single['cost']:.2f} "
+                f"({single['chain']})"
+            )
+
+    output = {
+        **results["ground_beef"],
+        "by_filling": results
+    }
 
     path = DATA / "optimal_taco_costs.json"
-    path.write_text(json.dumps(result, indent=2))
+    path.write_text(json.dumps(output, indent=2))
 
-    print(f"Created {path}")
-
-    print("\nOptimal checkout costs:")
-
-    for n in [1, 5, 10, 20, 30, 50, 100]:
-        overall = result["overall"][n]
-        single = result["single"][n]
-
-        print(
-            f"{n:3} tacos | "
-            f"Overall: ${overall['cost']:.2f} | "
-            f"Single: ${single['cost']:.2f} "
-            f"({single['chain']})"
-        )
+    print(f"\nCreated {path}")

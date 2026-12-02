@@ -15,7 +15,7 @@ async function initializeBreakEven() {
         return response.json();
     };
 
-    const [optimal, restaurant, spec] = await Promise.all([
+    const [optimizationData, restaurant, spec] = await Promise.all([
         loadJSON("./data/optimal_taco_costs.json"),
         loadJSON("./data/restaurant_taco_price.json"),
         loadJSON("./visualizations/break_even_analysis.json")
@@ -25,6 +25,7 @@ async function initializeBreakEven() {
     const PREP_MINUTES = 10;
     const MINUTES_PER_TACO = 0.5;
 
+    let optimal = optimizationData.by_filling.ground_beef;
     let strategy = "overall";
     let quantity = 5;
     let includeTime = false;
@@ -55,7 +56,7 @@ async function initializeBreakEven() {
     }
 
     function chartMaximum(n) {
-        if (n <= 10) return 10;
+        if (n <= 15) return 15;
 
         const step = n <= 20 ? 5 : 10;
 
@@ -438,6 +439,22 @@ async function initializeBreakEven() {
             });
         }
     );
+
+    const fillingSelect = get("be-filling-type");
+
+    fillingSelect.value = "ground_beef";
+
+    fillingSelect.addEventListener("change", () => {
+        optimal = optimizationData.by_filling[
+            fillingSelect.value
+        ];
+
+        refresh();
+
+        pending = pending
+            .then(resetView)
+            .catch(console.error);
+    });
 
     const input = get("break-even-input");
 
