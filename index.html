@@ -6,14 +6,18 @@
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 		<title>How Much For A Taco?</title>
 		<link rel="stylesheet" href="style.css">
-	</head>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
 	<body>
 		<h1>How Much For A Taco?</h1>
 
 		<p>How much does it cost to make a taco at home compared to going to Taco Bell?</p>
 
 		<p>This be a placeholder paragraph. Yarr. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>
-		
+
 		<div class="grey-section">
 			<div class="two-col">
 				<table id="picker-table">
@@ -67,8 +71,57 @@
 
 		<p>Cumulative cost and cost per taco here, next to cost of basic taco from taco bell.</p>
 
-		<p>Other visualizations</p>
+
+
+
+
+
+<section class="grocery-visualizations">
+    <h2>Where should you buy your ingredients?</h2>
+
+    <p>
+        Compare the estimated cost of recreating Taco Bell
+        menu items at different grocery stores.
+    </p>
+
+    <div class="interactive-chart"
+         id="grocery-store-comparison"></div>
+
+    <p class="chart-note">
+        Costs represent the estimated value of ingredients
+        consumed, not the total checkout price. Missing
+        ingredient prices may be estimated using the
+        median across grocery stores.
+    </p>
+
+    <div class="interactive-chart"
+         id="menu-item-cost-heatmap"></div>
+
+    <div class="interactive-chart"
+         id="ingredient-cost-breakdown"></div>
+</section>
+
+
 
 		<script type="module" src="index.js"></script>
-	</body>
+
+<script>
+    const groceryCharts = {
+        "grocery-store-comparison":
+            "grocery_store_comparison.json",
+        "menu-item-cost-heatmap":
+            "menu_item_cost_heatmap.json",
+        "ingredient-cost-breakdown":
+            "ingredient_cost_breakdown.json"
+    };
+
+    Object.entries(groceryCharts).forEach(([id, file]) => {
+        vegaEmbed(
+            "#" + id,
+            "./visualizations/" + file,
+            { actions: false }
+        ).catch(console.error);
+    });
+</script>
+</body>
 </html>
