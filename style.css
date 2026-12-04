@@ -605,6 +605,13 @@ td {
         drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 }
 
+/* Lift the receipt slightly when it sits beside the chart. */
+@media (min-width: 951px) {
+    #break-even-section .be-shopping-panel {
+        margin-top: -32px;
+    }
+}
+
 #break-even-section .be-receipt {
     --tooth: 16px;                       /* width of one tooth */
     --tooth-h: calc(var(--tooth) / 2);   /* height of one tooth */

@@ -230,7 +230,9 @@
     </p>
 
     <div class="interactive-chart"
-         id="grocery-store-comparison"></div>
+         id="grocery-store-comparison">
+<img src="visualizations/grocery_store_comparison.svg" alt="Grocery store cost comparison" style="width: 100%; height: auto;">
+</div>
 
     <p class="chart-note">
         Costs represent the estimated value of ingredients
@@ -240,10 +242,14 @@
     </p>
 
     <div class="interactive-chart"
-         id="menu-item-cost-heatmap"></div>
+         id="menu-item-cost-heatmap">
+<img src="visualizations/menu_item_cost_heatmap.svg" alt="Menu item cost heatmap" style="width: 100%; height: auto;">
+</div>
 
     <div class="interactive-chart"
-         id="ingredient-cost-breakdown"></div>
+         id="ingredient-cost-breakdown">
+<iframe src="visualizations/ingredient_cost_breakdown.html" title="Interactive ingredient cost breakdown" style="width: 100%; height: 1600px; border: none;" loading="lazy"></iframe>
+</div>
 </section>
 
 
@@ -261,13 +267,9 @@
 
         "calories-per-dollar":
             "calories_per_dollar.json",
-        "grocery-store-comparison":
-            "grocery_store_comparison.json",
-        "menu-item-cost-heatmap":
-            "menu_item_cost_heatmap.json",
-        "ingredient-cost-breakdown":
-            "ingredient_cost_breakdown.json"
-    };
+        
+        
+        };
 
     Object.entries(groceryCharts).forEach(([id, file]) => {
         vegaEmbed(
