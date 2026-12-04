@@ -26,7 +26,8 @@ async function initializeBreakEven() {
     const MINUTES_PER_TACO = 0.5;
 
     let optimal = optimizationData.by_filling.ground_beef;
-    let strategy = "overall";
+    // Only the cheapest single-store basket is shown.
+    const strategy = "single";
     let quantity = 5;
     let includeTime = false;
 
@@ -340,15 +341,11 @@ async function initializeBreakEven() {
                 `${product.packages} × ` +
                 `${product.package_quantity} ${product.unit}`;
 
-            const store = document.createElement("span");
-            store.className = "be-ingredient-store";
-            store.textContent = product.store;
-
             const price = document.createElement("strong");
             price.className = "be-ingredient-price";
             price.textContent = money(product.cost);
 
-            information.append(name, details, store);
+            information.append(name, details);
             row.append(information, price);
             basket.appendChild(row);
         }
@@ -364,8 +361,20 @@ async function initializeBreakEven() {
         const savings = tacoBell - home;
         const first = firstCheaperQuantity();
 
+        // Every single-store basket comes from one store,
+        // e.g. "King Soopers 30th St": show the chain as the
+        // receipt header and the location beside the list size.
+        const store = result.stores[0] || "";
+        const location = store.startsWith(result.chain)
+            ? store.slice(result.chain.length).trim()
+            : store;
+
+        get("be-receipt-store").textContent = result.chain;
+
         get("break-even-basket-description").textContent =
-            `Shopping list for ${quantity} tacos`;
+            [location, `Shopping list for ${quantity} tacos`]
+                .filter(Boolean)
+                .join(" · ");
 
         get("be-grocery-total").textContent =
             money(grocery);
@@ -418,42 +427,32 @@ async function initializeBreakEven() {
             });
     }
 
-    section.querySelectorAll("[data-strategy]").forEach(
-        button => {
-            button.addEventListener("click", () => {
-                strategy = button.dataset.strategy;
-
-                section.querySelectorAll(
-                    "[data-strategy]"
-                ).forEach(other => {
-                    other.classList.toggle(
-                        "active", other === button
-                    );
-
-                    other.setAttribute(
-                        "aria-pressed", String(other === button)
-                    );
-                });
-
-                refresh();
-            });
-        }
+    const fillingCards = section.querySelectorAll(
+        "[data-filling]"
     );
 
-    const fillingSelect = get("be-filling-type");
+    fillingCards.forEach(card => {
+        card.addEventListener("click", () => {
+            optimal = optimizationData.by_filling[
+                card.dataset.filling
+            ];
 
-    fillingSelect.value = "ground_beef";
+            fillingCards.forEach(other => {
+                other.classList.toggle(
+                    "active", other === card
+                );
 
-    fillingSelect.addEventListener("change", () => {
-        optimal = optimizationData.by_filling[
-            fillingSelect.value
-        ];
+                other.setAttribute(
+                    "aria-pressed", String(other === card)
+                );
+            });
 
-        refresh();
+            refresh();
 
-        pending = pending
-            .then(resetView)
-            .catch(console.error);
+            pending = pending
+                .then(resetView)
+                .catch(console.error);
+        });
     });
 
     const input = get("break-even-input");

@@ -5,6 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 		<title>How Much For A Taco?</title>
+		<link rel="icon" type="image/svg+xml" href="images/favicon/taco.svg">
 		<link rel="stylesheet" href="style.css">
 
 <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
@@ -73,56 +74,54 @@
         tacos does it take for cooking at home to pay off?
     </p>
 
-    <div class="break-even-strategies">
-        <button type="button"
-                data-strategy="overall"
-                class="active"
-                aria-pressed="true">
-            Cheapest overall
-        </button>
+    <div class="be-time-control">
+        <label class="be-time-toggle">
+            <input type="checkbox" id="be-include-time">
+            <span>Include preparation time</span>
+        </label>
 
-        <button type="button"
-                data-strategy="single"
-                aria-pressed="false">
-            Cheapest single store
-        </button>
+        <p class="be-time-note">
+            Estimated 10 minutes per batch + 30 seconds
+            per taco, valued at $16.82 per hour.
+        </p>
     </div>
 
     <div class="be-main-layout">
 
+        <div class="be-filling-picker"
+             role="group"
+             aria-label="Type of filling">
+
+            <button type="button"
+                    class="be-filling-card active"
+                    data-filling="ground_beef"
+                    aria-pressed="true">
+                <img src="images/fillings/ground-beef-cooked.webp"
+                     alt="">
+                <span>Ground beef</span>
+            </button>
+
+            <button type="button"
+                    class="be-filling-card"
+                    data-filling="chicken"
+                    aria-pressed="false">
+                <img src="images/fillings/shreddedchicken.jpeg"
+                     alt="">
+                <span>Chicken</span>
+            </button>
+
+            <button type="button"
+                    class="be-filling-card"
+                    data-filling="vegetarian"
+                    aria-pressed="false">
+                <img src="images/fillings/beans.webp"
+                     alt="">
+                <span>Vegetarian</span>
+            </button>
+
+        </div>
+
         <div class="be-chart-panel">
-
-            <div class="be-chart-controls">
-
-                <label class="be-time-toggle">
-                    <input type="checkbox" id="be-include-time">
-                    <span>Include preparation time</span>
-                </label>
-
-                <div class="be-filling-control">
-                    <label for="be-filling-type">
-                        Type of filling
-                    </label>
-
-                    <select id="be-filling-type">
-                        <option value="ground_beef" selected>
-                            Ground beef
-                        </option>
-                        <option value="any_meat">
-                            Any meat
-                        </option>
-                        <option value="vegetarian">
-                            Vegetarian
-                        </option>
-                    </select>
-                </div>
-
-            </div>
-
-            <p class="be-time-note">
-                Estimated 10 minutes per batch + 30 seconds
-                per taco, valued at $16.82 per hour.
-            </p>
 
             <div id="break-even-chart"></div>
 
@@ -151,8 +150,11 @@
         </div>
 
         <aside class="be-shopping-panel">
+          <div class="be-receipt">
 
             <h3>What you'll need</h3>
+
+            <p id="be-receipt-store"></p>
 
             <p id="break-even-basket-description"></p>
 
@@ -193,6 +195,7 @@
 
             </div>
 
+          </div>
         </aside>
 
     </div>

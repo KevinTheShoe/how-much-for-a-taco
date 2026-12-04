@@ -78,7 +78,7 @@ labels = base.transform_filter(
     baseline="bottom",
     dx=-5,
     dy=-8,
-    fontSize=12,
+    fontSize=14,
     fontWeight="bold"
 ).encode(
     x=x,
@@ -154,7 +154,7 @@ threshold_label = threshold.mark_text(
     dx=28,
     dy=-32,
     color=PURPLE,
-    fontSize=12,
+    fontSize=14,
     fontWeight="bold"
 ).encode(
     x=x,
@@ -175,15 +175,15 @@ chart = (
     + selectors
 ).add_params(pan_zoom).properties(
     width="container",
-    height=270
+    height=400
 ).configure(
     font="Arial"
 ).configure_view(
     stroke=None
 ).configure_axis(
     gridColor=GRID,
-    labelFontSize=11,
-    titleFontSize=12,
+    labelFontSize=13,
+    titleFontSize=15,
     titlePadding=12
 )
 
