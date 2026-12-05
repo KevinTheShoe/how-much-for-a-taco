@@ -1,3 +1,5 @@
+import { scrollytelling } from '../scrollytelling.js';
+
 async function initializeBreakEven() {
     const section = document.getElementById(
         "break-even-section"
@@ -28,8 +30,16 @@ async function initializeBreakEven() {
     let optimal = optimizationData.by_filling.ground_beef;
     // Only the cheapest single-store basket is shown.
     const strategy = "single";
-    let quantity = 5;
+    // `optimal`, `quantity` and `includeTime` are what is on screen right now.
+    let quantity = 1;
     let includeTime = false;
+
+    // The reader's own selections. The guided story never writes to these.
+    const user = { filling: "ground_beef", quantity: 1, includeTime: false };
+
+    // Set while the story is driving the screen, null once the reader is.
+    // `drawn` is how far along x the homemade line reaches (0 = hidden).
+    let guide = { stage: 0, drawn: 0 };
 
     const get = id => document.getElementById(id);
 
@@ -42,8 +52,8 @@ async function initializeBreakEven() {
             : PREP_MINUTES + MINUTES_PER_TACO * n;
     }
 
-    function preparationCost(n) {
-        return includeTime
+    function preparationCost(n, timed = includeTime) {
+        return timed
             ? preparationMinutes(n) * HOURLY_WAGE / 60
             : 0;
     }
@@ -67,11 +77,83 @@ async function initializeBreakEven() {
         );
     }
 
-    function firstCheaperQuantity() {
-        for (let n = 1; n <= optimal.max_tacos; n++) {
-            if (homemadeCost(n) < n * restaurant.price) {
+    function firstCheaperQuantity(data = optimal, timed = includeTime) {
+        for (let n = 1; n <= data.max_tacos; n++) {
+            const home = data[strategy][n].cost + preparationCost(n, timed);
+
+            if (home < n * restaurant.price) {
                 return n;
             }
+        }
+
+        return null;
+    }
+
+    // Sentence under the chart. It depends only on the reader's filling
+    // and time toggle, never on the quantity or the guided story.
+    function renderTakeaway() {
+        const filling = section
+            .querySelector(`[data-filling="${user.filling}"] span`)
+            .textContent.toLowerCase();
+        const data = optimizationData.by_filling[user.filling];
+        const first = firstCheaperQuantity(data, user.includeTime);
+        const time =
+            `${user.includeTime ? "" : "without "}` +
+            "accounting for preparation time";
+
+        const bold = text => {
+            const node = document.createElement("strong");
+            node.textContent = text;
+            return node;
+        };
+
+        const middle = first === null
+            ? [" taco, making them from your grocery ingredients " +
+               "doesn't start saving money within ",
+               bold(`${data.max_tacos} tacos`), ", "]
+            : [" taco, you'd need to make at least ",
+               bold(`${first} ${first === 1 ? "taco" : "tacos"}`),
+               " from your grocery ingredients to start saving money, "];
+
+        get("be-takeaway").replaceChildren(
+            "For a ", bold(filling), ...middle, bold(time), "."
+        );
+    }
+
+    // The first time one more taco makes each taco dearer, and why.
+    function firstRise() {
+        // ounces of filling per taco, as in taco_optimizer.py
+        const FILLING_OUNCES = 1.5;
+
+        const filling = section.querySelector(
+            "[data-filling].active"
+        ).dataset.filling;
+        const food = {
+            ground_beef: "pack of beef",
+            chicken: "pack of chicken",
+            vegetarian: "can of beans"
+        }[filling];
+
+        for (let n = 2; n <= optimal.max_tacos; n++) {
+            if (homemadeCost(n) / n <= homemadeCost(n - 1) / (n - 1)) {
+                continue;
+            }
+
+            const pack = optimal[strategy][n - 1].basket.find(
+                item => item.ingredient === "filling"
+            );
+            const ounces = pack.packages * pack.package_quantity;
+
+            return {
+                quantity: n,
+                note: [
+                    `Cost jumps at ${n} tacos:`,
+                    ...(ounces < n * FILLING_OUNCES
+                        ? [`one ${ounces} oz ${food}`,
+                           "is no longer enough"]
+                        : ["you need to buy more groceries"])
+                ]
+            };
         }
 
         return null;
@@ -80,6 +162,8 @@ async function initializeBreakEven() {
     function chartRows() {
         const rows = [];
         const first = firstCheaperQuantity();
+        const rise = firstRise();
+        const top = extentRows()[0].cost;
 
         const maximum = chartMaximum(
             Math.max(quantity, first || 0)
@@ -94,6 +178,14 @@ async function initializeBreakEven() {
                 selected: n === quantity,
                 endpoint: n === maximum,
                 firstCheaper: n === first,
+                // only while 11 to 13 tacos are selected
+                riseNote: n === rise?.quantity &&
+                    quantity >= n && quantity < 14
+                    ? rise.note
+                    : null,
+                // ends of the leader, as shares of the chart's height
+                riseFrom: homemadeCost(n) / n + top * 0.03,
+                riseTo: homemadeCost(n) / n + top * 0.27,
                 annotation: n === first
                     ? `Cheaper at ${n} tacos`
                     : ""
@@ -109,12 +201,109 @@ async function initializeBreakEven() {
             });
         }
 
-        return rows;
+        return guide ? guidedRows(rows) : rows;
+    }
+
+    // The same rows, limited to what the story has revealed so far.
+    function guidedRows(rows) {
+        const { stage, drawn } = guide;
+
+        // Once the homemade line is complete (15 tacos), its label
+        // and the Taco Bell line appear together.
+        const complete =
+            drawn >= Math.max(15, firstCheaperQuantity() || 0);
+
+        const visible = rows.filter(row =>
+            row.method === "Homemade"
+                ? row.quantity <= drawn
+                : complete
+        );
+
+        // The break-even annotation waits for its own step.
+        if (stage < 3) {
+            visible.forEach(row => {
+                row.firstCheaper = false;
+                row.annotation = "";
+            });
+        }
+
+        // The tip of the line, between two whole numbers of tacos.
+        const whole = Math.floor(drawn);
+
+        if (drawn > whole && whole >= 1) {
+            const from = homemadeCost(whole) / whole;
+            const to = homemadeCost(whole + 1) / (whole + 1);
+
+            visible.push({
+                quantity: drawn,
+                method: "Homemade",
+                cost: from + (to - from) * (drawn - whole)
+            });
+        }
+
+        return visible;
+    }
+
+    // Tallest point of the full data, so the y axis holds still
+    // while parts of the lines are hidden.
+    function extentRows() {
+        let top = restaurant.price;
+
+        for (let n = 1; n <= optimal.max_tacos; n++) {
+            top = Math.max(top, homemadeCost(n) / n);
+        }
+
+        return [{ cost: top }];
     }
 
     spec.datasets = spec.datasets || {};
     spec.datasets.costs = chartRows();
+    spec.datasets.extent = extentRows();
+    spec.layer.push({
+        data: { name: "extent" },
+        mark: { type: "point", opacity: 0 },
+        encoding: {
+            y: { field: "cost", type: "quantitative", title: "Cost per taco" }
+        }
+    });
 
+
+    // Annotation where the homemade line first goes back up: a short
+    // leader from the point to a two-line note in the space above.
+    const riseY = field => ({
+        field,
+        type: "quantitative",
+        title: "Cost per taco"
+    });
+    const riseX = { field: "quantity", type: "quantitative" };
+    const riseOnly = [{ filter: "isValid(datum.riseNote)" }];
+
+    spec.layer.push(
+        {
+            transform: riseOnly,
+            mark: { type: "rule", color: "#36399a", strokeWidth: 1 },
+            encoding: {
+                x: riseX,
+                y: riseY("riseFrom"),
+                y2: { field: "riseTo" }
+            }
+        },
+        {
+            transform: riseOnly,
+            mark: {
+                type: "text",
+                color: "#36399a",
+                dy: -39,
+                fontSize: 13,
+                fontWeight: "bold"
+            },
+            encoding: {
+                x: riseX,
+                y: riseY("riseTo"),
+                text: { field: "riseNote" }
+            }
+        }
+    );
 
     const embedded = await vegaEmbed(
         "#break-even-chart",
@@ -372,7 +561,8 @@ async function initializeBreakEven() {
         get("be-receipt-store").textContent = result.chain;
 
         get("break-even-basket-description").textContent =
-            [location, `Shopping list for ${quantity} tacos`]
+            [location, `Shopping list for ${quantity} ` +
+                    (quantity === 1 ? "taco" : "tacos")]
                 .filter(Boolean)
                 .join(" · ");
 
@@ -404,12 +594,20 @@ async function initializeBreakEven() {
 
         renderBasket(result);
 
-        await view.change(
-            "costs",
-            vega.changeset()
-                .remove(() => true)
-                .insert(chartRows())
-        ).runAsync();
+        await view
+            .change(
+                "costs",
+                vega.changeset()
+                    .remove(() => true)
+                    .insert(chartRows())
+            )
+            .change(
+                "extent",
+                vega.changeset()
+                    .remove(() => true)
+                    .insert(extentRows())
+            )
+            .runAsync();
 
         hideTooltips();
         renderCheaperLabel();
@@ -419,9 +617,21 @@ async function initializeBreakEven() {
     // do not trigger overlapping Vega renders.
     let pending = Promise.resolve();
 
+    let queued = false;
+
     function refresh() {
+        renderTakeaway();
+
+        // One waiting update is enough: it reads the latest state,
+        // so fast scrolling never builds up a backlog.
+        if (queued) return;
+        queued = true;
+
         pending = pending
-            .then(update)
+            .then(() => {
+                queued = false;
+                return update();
+            })
             .catch(error => {
                 console.error("Break-even update:", error);
             });
@@ -433,20 +643,8 @@ async function initializeBreakEven() {
 
     fillingCards.forEach(card => {
         card.addEventListener("click", () => {
-            optimal = optimizationData.by_filling[
-                card.dataset.filling
-            ];
-
-            fillingCards.forEach(other => {
-                other.classList.toggle(
-                    "active", other === card
-                );
-
-                other.setAttribute(
-                    "aria-pressed", String(other === card)
-                );
-            });
-
+            user.filling = card.dataset.filling;
+            showFilling(user.filling);
             refresh();
 
             pending = pending
@@ -455,7 +653,19 @@ async function initializeBreakEven() {
         });
     });
 
+    function showFilling(filling) {
+        optimal = optimizationData.by_filling[filling];
+
+        fillingCards.forEach(card => {
+            const active = card.dataset.filling === filling;
+
+            card.classList.toggle("active", active);
+            card.setAttribute("aria-pressed", String(active));
+        });
+    }
+
     const input = get("break-even-input");
+    const timeToggle = get("be-include-time");
 
     input.max = optimal.max_tacos;
     input.value = quantity;
@@ -468,7 +678,7 @@ async function initializeBreakEven() {
             value >= 1 &&
             value <= optimal.max_tacos
         ) {
-            quantity = value;
+            quantity = user.quantity = value;
             refresh();
             resetView().catch(console.error);
         }
@@ -487,20 +697,134 @@ async function initializeBreakEven() {
             );
         }
 
-        input.value = quantity;
+        input.value = user.quantity = quantity;
         refresh();
     });
 
-    get("be-include-time").addEventListener(
+    timeToggle.addEventListener(
         "change", event => {
-            includeTime = event.target.checked;
+            includeTime = user.includeTime = event.target.checked;
             refresh();
         }
     );
 
-    await update();
+    // ---------- Scroll story ----------
+
+    // Ground beef, no preparation time: what the story talks about.
+    const storyData = optimizationData.by_filling.ground_beef;
+    const breakEven = firstCheaperQuantity(storyData, false);
+    const lastDrawn = Math.max(15, breakEven || 0);
+
+    // Until changed, the reader starts where the story leaves off.
+    user.quantity = breakEven || 1;
+
+    const story = get("be-story");
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Smaller windows can't hold the whole graphic, so are not pinned.
+    const pinnable =
+        window.matchMedia("(min-width: 951px) and (min-height: 660px)");
+
+    function show(state) {
+        showFilling(state.filling);
+        quantity = state.quantity;
+        includeTime = state.includeTime;
+        input.value = quantity;
+        timeToggle.checked = includeTime;
+        refresh();
+    }
+
+    function showGuided(stage, progress) {
+        let drawn = stage === 1 ? 0 : lastDrawn;
+        let tacos = stage === 1 ? 1 : breakEven || lastDrawn;
+
+        if (stage === 2) {
+            // finish a little early, to rest on the whole line
+            const p = reducedMotion.matches
+                ? 1
+                : Math.min(1, progress / 0.8);
+
+            drawn = Math.round((1 + p * (lastDrawn - 1)) * 20) / 20;
+            tacos = Math.floor(drawn);
+        }
+
+        if (guide &&
+            guide.stage === stage &&
+            guide.drawn === drawn) {
+            return;
+        }
+
+        guide = { stage, drawn };
+        show({
+            filling: "ground_beef",
+            quantity: tacos,
+            includeTime: false
+        });
+    }
+
+    // Reveals are handled by scrollytelling(); this decides what is
+    // usable and which narration is showing.
+    function onStage(stage, last) {
+        const interactive = stage === last;
+        const narration = story.querySelectorAll(".be-narration p");
+
+        narration.forEach((text, i) =>
+            text.classList.toggle("is-active", i + 1 === stage)
+        );
+
+        // shown and usable only at the final step
+        story.querySelectorAll(
+            ".be-filling-picker, .break-even-quantity-control, " +
+            ".be-time-control, .be-chart-panel"
+        ).forEach(node => {
+            node.inert = !interactive;
+        });
+
+        if (interactive) {
+            if (!guide) return;
+            guide = null;
+            hideTooltips();
+            show(user);
+        } else {
+            showGuided(stage, 0);
+        }
+
+        // back to the default x range, discarding any pan or zoom
+        pending = pending.then(resetView).catch(console.error);
+    }
+
+    // The chart's height follows the window, never the story's stage.
+    function fitChart() {
+        const height = pinnable.matches
+            ? Math.max(250, Math.min(400, window.innerHeight - 450))
+            : 400;
+
+        pending = pending
+            .then(() => view.height(height).resize().runAsync())
+            .catch(console.error);
+    }
+
+    // While pinned, a plain wheel scrolls the page instead of zooming
+    // the chart; pinch or Ctrl/⌘ + wheel still zooms.
+    chartElement.addEventListener("wheel", event => {
+        if (!story.classList.contains("is-static") &&
+            !event.ctrlKey &&
+            !event.metaKey) {
+            event.stopPropagation();
+        }
+    }, { capture: true });
+
     await resetView();
-    renderCheaperLabel();
+    fitChart();
+    window.addEventListener("resize", fitChart);
+
+    scrollytelling(story, {
+        onStage,
+        onScroll(stage, progress) {
+            if (stage === 2 && guide) showGuided(stage, progress);
+        },
+        fits: () => pinnable.matches
+    });
 }
 
 initializeBreakEven().catch(error => {
