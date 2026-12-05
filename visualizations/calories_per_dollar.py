@@ -1,7 +1,10 @@
 from palette import (
     GRID,
-    PURPLE,
+    TEXT,
+    MUTED_TEXT,
 )
+
+TEAL = "#2a9d8f"
 
 from pathlib import Path
 import altair as alt
@@ -32,45 +35,60 @@ data["calories_per_dollar"] = (
     data["item_total_calories"] / data["item_price"]
 )
 
+# Shared y encoding: items sorted from most to least calories per dollar
+y = alt.Y(
+    "item_name:N",
+    title=None,
+    sort=alt.EncodingSortField("calories_per_dollar", order="descending"),
+    axis=alt.Axis(labelLimit=320, labelColor=TEXT, labelPadding=8),
+)
 
 bars = alt.Chart(data).mark_bar(
-    cornerRadiusEnd=4
+    cornerRadiusEnd=4,
+    color=TEAL,
 ).encode(
     x=alt.X(
         "calories_per_dollar:Q",
-        title="Calories per dollar"
+        title="Calories per dollar",
+        axis=alt.Axis(tickCount=6),
     ),
-    y=alt.Y(
-        "item_name:N",
-        title=None,
-        sort="-x"
-    ),
-    color=alt.value(PURPLE),
+    y=y,
 )
 
 labels = alt.Chart(data).mark_text(
     align="left",
-    dx=5,
-    fontSize=12
+    dx=6,
+    fontSize=13,
+    fontWeight="bold",
+    color=TEAL,
 ).encode(
     x="calories_per_dollar:Q",
-    y=alt.Y("item_name:N", sort="-x"),
-    text=alt.Text("calories_per_dollar:Q", format=".0f")
+    y=y,
+    text=alt.Text("calories_per_dollar:Q", format=".0f"),
 )
 
+# Styling matches the break-even chart: Arial, light grid, same axis sizes.
+# The section's heading already asks the question, so the chart has no title.
 chart = (bars + labels).properties(
-    width=500,
-    height=alt.Step(28),
-    title="Which Taco Bell items give you the most calories per dollar?"
+    width="container",
+    height=alt.Step(26),
 ).configure(
-    font="Calibri"
+    font="Arial",
 ).configure_view(
-    stroke=None
+    stroke=None,
 ).configure_axis(
-    gridColor=GRID
-).configure_title(
-    fontSize=20,
-    anchor="start"
+    gridColor=GRID,
+    domainColor="#cccccc",
+    tickColor="#cccccc",
+    labelColor=MUTED_TEXT,
+    labelFontSize=13,
+    titleFontSize=15,
+    titleColor=TEXT,
+    titlePadding=12,
+).configure_axisY(
+    grid=False,
+    ticks=False,
+    domain=False,
 )
 
 chart.save(str(OUT / "calories_per_dollar.json"))

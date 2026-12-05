@@ -165,6 +165,13 @@ td {
     margin-inline: auto;
 }
 
+/* Keep the chart in the same column as the heading and text */
+#calories-per-dollar {
+    display: block;       /* vega-embed defaults to inline-block, which collapses the width */
+    max-width: 800px;
+    margin: 24px auto 0;
+}
+
 /* Break-even final layout */
 
 #break-even-section {
