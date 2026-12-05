@@ -13,68 +13,138 @@
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
 </head>
 	<body>
-		<h1>How Much For A Taco?</h1>
-
-		<p>How much does it cost to make a taco at home compared to going to Taco Bell?</p>
+		<header class="intro">
+			<h1>How Much for a Taco?</h1>
+			<p class="intro-lede">Fast food is supposed to be cheap, but prices have been rising. A Taco Bell taco that cost <strong>69 cents in 2002</strong> now costs <strong>$1.99 in 2026</strong>.</p>
+			<p class="intro-question"><strong>But would it be cheaper to make it yourself?</strong></p>
+			<p class="intro-source">Current prices reflect Boulder, Colorado.</p>
+		</header>
 		
-		<div class="grey-section">
-			<div class="two-col">
-				<table id="picker-table">
-					<tr>
-						<th>Ingredient</th>
-						<th>Item</th>
-						<th>Count</th>
-						<th>Total Cost</th>
-						<th>Tacos Made</th>
-					</tr>
-					<tr data-picker-row="shell" class="picker-active-row">
-						<td>Shell</td>
-						<td class="picker-picked"></td>
-						<td class="picker-mult"></td>
-						<td class="picker-cost"></td>
-						<td class="picker-tacos"></td>
-					</tr>
-					<tr data-picker-row="filling">
-						<td>Filling</td>
-						<td class="picker-picked"></td>
-						<td class="picker-mult"></td>
-						<td class="picker-cost"></td>
-						<td class="picker-tacos"></td>
-					</tr>
-					<tr data-picker-row="lettuce">
-						<td>Lettuce</td>
-						<td class="picker-picked"></td>
-						<td class="picker-mult"></td>
-						<td class="picker-cost"></td>
-						<td class="picker-tacos"></td>
-					</tr>
-					<tr data-picker-row="cheese">
-						<td>Cheese</td>
-						<td class="picker-picked"></td>
-						<td class="picker-mult"></td>
-						<td class="picker-cost"></td>
-						<td class="picker-tacos"></td>
-					</tr>
-				</table>
-				<div id="picker-results" class="cards"></div>
+		<section class="grey-section scrolly" id="picker-story">
+			<div class="scrolly-steps">
+				<div class="scrolly-step">
+					<div class="scrolly-text">
+						<h2>What goes into a taco?</h2>
+						<p>Let's break a classic crunchy taco down into its individual ingredients.</p>
+					</div>
+				</div>
+				<div class="scrolly-step">
+					<div class="scrolly-text">
+						<h2>How much do the ingredients cost?</h2>
+						<p>At the grocery store, each ingredient comes with its own price tag.</p>
+					</div>
+				</div>
+				<div class="scrolly-step">
+					<div class="scrolly-text">
+						<h2>But you're buying more than one serving.</h2>
+						<p>Each package contains enough ingredients to make multiple tacos.</p>
+					</div>
+				</div>
+				<div class="scrolly-step">
+					<div class="scrolly-text">
+						<h2>How much does one taco actually cost?</h2>
+						<p>By breaking down the package prices into individual servings, we can calculate the cost of making a single taco.</p>
+					</div>
+				</div>
+				<div class="scrolly-step">
+					<div class="scrolly-text">
+						<h2>Now build your own taco.</h2>
+						<p>Our example used the cheapest single taco you could make while sticking to one grocery store. Want to explore your options? Click an ingredient row, then pick a product to see how prices, servings and costs change.</p>
+					</div>
+				</div>
 			</div>
-			<p id="picker-summary"></p>
-		</div>
+
+			<div class="scrolly-graphic">
+				<div class="scrolly-figure">
+					<div class="picker-layout">
+						<table id="picker-table">
+							<colgroup>
+								<col class="col-ingredient"><col class="col-item">
+								<col><col><col><col><col>
+							</colgroup>
+							<thead>
+								<tr>
+									<th data-reveal="1">Ingredient</th>
+									<th data-reveal="2">Item</th>
+									<th data-reveal="3">Tacos per Package</th>
+									<th data-reveal="4">Cost per Taco</th>
+									<th data-reveal="5">Count</th>
+									<th data-reveal="5">Total Cost</th>
+									<th data-reveal="5">Tacos Made</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr data-picker-row="shell" class="picker-active-row">
+									<td data-reveal="1">Shell</td>
+									<td data-reveal="2" data-label="Item" class="picker-picked"></td>
+									<td data-reveal="3" data-label="Per pack" class="picker-per-package"></td>
+									<td data-reveal="4" data-label="Per taco" class="picker-per-taco"></td>
+									<td data-reveal="5" data-label="Count" class="picker-mult"></td>
+									<td data-reveal="5" data-label="Total" class="picker-cost"></td>
+									<td data-reveal="5" data-label="Makes" class="picker-tacos"></td>
+								</tr>
+								<tr data-picker-row="filling">
+									<td data-reveal="1">Filling</td>
+									<td data-reveal="2" data-label="Item" class="picker-picked"></td>
+									<td data-reveal="3" data-label="Per pack" class="picker-per-package"></td>
+									<td data-reveal="4" data-label="Per taco" class="picker-per-taco"></td>
+									<td data-reveal="5" data-label="Count" class="picker-mult"></td>
+									<td data-reveal="5" data-label="Total" class="picker-cost"></td>
+									<td data-reveal="5" data-label="Makes" class="picker-tacos"></td>
+								</tr>
+								<tr data-picker-row="lettuce">
+									<td data-reveal="1">Lettuce</td>
+									<td data-reveal="2" data-label="Item" class="picker-picked"></td>
+									<td data-reveal="3" data-label="Per pack" class="picker-per-package"></td>
+									<td data-reveal="4" data-label="Per taco" class="picker-per-taco"></td>
+									<td data-reveal="5" data-label="Count" class="picker-mult"></td>
+									<td data-reveal="5" data-label="Total" class="picker-cost"></td>
+									<td data-reveal="5" data-label="Makes" class="picker-tacos"></td>
+								</tr>
+								<tr data-picker-row="cheese">
+									<td data-reveal="1">Cheese</td>
+									<td data-reveal="2" data-label="Item" class="picker-picked"></td>
+									<td data-reveal="3" data-label="Per pack" class="picker-per-package"></td>
+									<td data-reveal="4" data-label="Per taco" class="picker-per-taco"></td>
+									<td data-reveal="5" data-label="Count" class="picker-mult"></td>
+									<td data-reveal="5" data-label="Total" class="picker-cost"></td>
+									<td data-reveal="5" data-label="Makes" class="picker-tacos"></td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr data-reveal="4">
+									<th scope="row" colspan="3">Ingredient cost of one taco</th>
+									<td id="picker-taco-total"></td>
+									<td colspan="3"></td>
+								</tr>
+							</tfoot>
+						</table>
+						<div class="picker-choices" data-reveal="5">
+							<input id="picker-search" type="search" placeholder="Search by name or store" aria-label="Search products by name or store" autocomplete="off">
+							<p id="picker-no-results" role="status"></p>
+							<div id="picker-results" class="cards"></div>
+						</div>
+					</div>
+					<p id="picker-summary" data-reveal="5"></p>
+				</div>
+			</div>
+		</section>
 
 		<section id="break-even-section">
+    <div id="be-story" class="scrolly">
+    <div class="scrolly-graphic">
+    <div class="scrolly-figure">
+
     <h2>How many tacos make cooking worth it?</h2>
 
-    <p class="be-introduction">
-        If you're only craving a taco or two, eating out
-        might actually be cheaper. Making tacos at home
-        means buying entire packages of ingredients,
-        even if you only need a fraction of each.
-        But as you make more tacos, that upfront cost
-        is spread across more servings. So how many
-        tacos does it take for cooking at home to pay off?
-    </p>
+    <div class="be-narration">
+        <p>If you're only craving a taco or two, eating out might actually be cheaper. Making tacos at home means buying entire packages of ingredients, even if you only need a fraction of each.</p>
+        <p>But as you make more tacos, that upfront cost is spread across more servings.</p>
+        <p>So how many tacos does it take for cooking at home to pay off?</p>
+        <p>Now try it yourself: pick a filling, change the number of tacos, and add preparation time to see if cooking is still cheaper when your time counts.</p>
+    </div>
 
-    <div class="be-time-control">
+    <div class="be-time-control" data-reveal="4">
         <label class="be-time-toggle">
             <input type="checkbox" id="be-include-time">
             <span>Include preparation time</span>
@@ -89,6 +159,7 @@
     <div class="be-main-layout">
 
         <div class="be-filling-picker"
+             data-reveal="4"
              role="group"
              aria-label="Type of filling">
 
@@ -125,15 +196,7 @@
 
             <div id="break-even-chart"></div>
 
-<p class="be-methodology">
-        Costs include entire grocery packages. Serving sizes and
-        preparation times are estimated. Preparation
-        time represents the estimated value of your time,
-        not an additional checkout expense.
-        Taxes and travel costs are excluded.
-    </p>
-
-            <div class="break-even-quantity-control">
+            <div class="break-even-quantity-control" data-reveal="4">
                 <label for="break-even-input">
                     Number of tacos
                 </label>
@@ -142,7 +205,7 @@
                        type="number"
                        min="1"
                        max="100"
-                       value="5"
+                       value="1"
                        step="1">
             </div>
 
@@ -150,7 +213,7 @@
         </div>
 
         <aside class="be-shopping-panel">
-          <div class="be-receipt">
+          <div class="be-receipt" data-reveal="1">
 
             <h3>What you'll need</h3>
 
@@ -200,6 +263,24 @@
 
     </div>
 
+    </div>
+    </div>
+
+    <div class="scrolly-steps" aria-hidden="true">
+        <div class="scrolly-step"></div>
+        <div class="scrolly-step"></div>
+        <div class="scrolly-step"></div>
+        <div class="scrolly-step"></div>
+    </div>
+    </div>
+
+    <p id="be-takeaway" aria-live="polite" aria-atomic="true"></p>
+
+    <p class="be-transition">
+        So let's say you do decide to eat out. How can you
+        make sure you're getting the most bang for your buck?
+    </p>
+
     
 </section>
 
@@ -212,10 +293,11 @@
 
 
 <section class="calorie-visualizations">
-    <h2>Getting the most for your money</h2>
+    <h2>Which Taco Bell Item Gives You the Most Calories per Dollar?</h2>
     <p>
-        Which Taco Bell menu items provide the most
-        calories for each dollar spent?
+        One way to measure value is by looking at how many
+        calories you get for every dollar you spend. Let's see
+        how Taco Bell's menu items compare.
     </p>
     <div class="interactive-chart"
          id="calories-per-dollar"></div>

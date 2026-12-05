@@ -47,13 +47,6 @@ td {
 	margin-block: 40px;
 }
 
-.two-col {
-	max-width: 1200px;
-	margin-inline: auto;
-	display: grid;
-	grid-template-columns: min-content 1fr;
-}
-
 .cards {
 	background: var(--bg);
 	border: 1px solid var(--border);
@@ -112,6 +105,259 @@ td {
 	max-width: 800px;
 	margin: 30px auto 0;
 	text-align: center;
+}
+
+
+/* ---------- Scrollytelling (reusable) ---------- */
+
+body > .scrolly {
+	max-width: 100%;
+	padding: 0 32px;
+	display: grid;
+	grid-template-columns: minmax(220px, 320px) minmax(0, 1100px);
+	justify-content: center;
+	column-gap: 32px;
+}
+
+.scrolly-steps { grid-area: 1 / 1; }
+
+.scrolly-step {
+	min-height: 85vh;
+	display: flex;
+	align-items: center;
+}
+.scrolly-step:last-child { min-height: 130vh; }
+.scrolly-text h2 { line-height: 1.25; margin: 0 0 12px; }
+.scrolly-text p { margin: 0; }
+.is-ready .scrolly-text { opacity: 0.35; transition: opacity 0.3s; }
+.is-ready .is-active .scrolly-text { opacity: 1; }
+
+/* the column is as tall as the steps, so the figure releases when they end */
+.scrolly-graphic { grid-area: 1 / 2; min-width: 0; }
+
+.scrolly-figure {
+	position: sticky;
+	top: 0; /* scrollytelling.js raises this to centre the figure */
+	display: flex;
+	flex-direction: column;
+	container-type: inline-size;
+}
+
+/* visibility keeps the space reserved, so nothing shifts on reveal */
+.is-ready [data-reveal] {
+	opacity: 0;
+	visibility: hidden;
+	translate: 0 6px;
+	transition: opacity 0.35s, translate 0.35s, visibility 0s 0.35s;
+}
+.is-ready [data-reveal].is-revealed {
+	opacity: 1;
+	visibility: visible;
+	translate: none;
+	transition: opacity 0.35s, translate 0.35s;
+}
+
+/* narrow screens: figure pinned on top, text passes underneath */
+body > .scrolly.is-stacked {
+	display: flex;
+	flex-direction: column;
+	padding: 0 12px;
+}
+.is-stacked .scrolly-graphic { display: contents; }
+.is-stacked .scrolly-figure {
+	order: -1;
+	min-height: 0;
+	padding-block: 8px;
+	background: var(--card);
+	border-bottom: 1px solid var(--border);
+	z-index: 2;
+}
+.is-stacked .scrolly-step {
+	min-height: 60vh;
+	align-items: flex-start;
+	padding: 20px 8px 0;
+}
+.is-stacked .scrolly-step:last-child { min-height: 90vh; }
+
+/* window too short to pin the figure: ordinary page, everything shown */
+.is-static .scrolly-figure { position: static; min-height: 0; padding-block: 16px; }
+.is-static .scrolly-step,
+.is-static .scrolly-step:last-child { min-height: 0; padding-block: 12px; }
+.is-static .scrolly-text { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+	.is-ready [data-reveal],
+	.is-ready [data-reveal].is-revealed,
+	.is-ready .scrolly-text {
+		transition: none;
+		translate: none;
+	}
+}
+
+
+/* ---------- Ingredient picker story ---------- */
+
+.picker-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+}
+
+#picker-table {
+	width: 100%;
+	table-layout: fixed; /* column widths never depend on content */
+	font-size: 15px;
+	line-height: 1.35;
+}
+#picker-table .col-ingredient { width: 15%; }
+#picker-table .col-item { width: 25%; }
+#picker-table th,
+#picker-table td {
+	padding: 6px;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+#picker-table thead th { vertical-align: bottom; font-size: 14px; }
+#picker-table tfoot th,
+#picker-table tfoot td {
+	border-top: 2px solid var(--text);
+	background: var(--highlight);
+	font-weight: bold;
+	padding-block: 10px;
+}
+#picker-taco-total { font-size: 19px; }
+
+.is-interactive [data-picker-row] { cursor: pointer; }
+#picker-story:not(.is-interactive) .picker-active-row {
+	background: none;
+	border-left: none;
+	box-shadow: none;
+}
+#picker-story:not(.is-interactive) #picker-table .highlight { background: var(--card); }
+
+/* compact product card, so four rows fit on screen */
+#picker-table .card {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr);
+	align-content: center;
+	column-gap: 8px;
+	row-gap: 0;
+	min-width: 0;
+	height: 76px;
+	padding: 4px 6px;
+	font-size: 12px;
+	line-height: 1.3;
+}
+#picker-table .card img { grid-row: 1 / span 3; width: 44px; height: 60px; }
+#picker-table .card .price-line { flex-wrap: wrap; column-gap: 6px; }
+#picker-table .card .price { font-size: 14px; }
+#picker-table .card .name,
+#picker-table .card .meta {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.picker-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+#picker-search {
+	width: 100%;
+	padding: 6px 10px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--bg);
+	color: var(--text);
+	font: inherit;
+	font-size: 16px; /* smaller text makes iOS zoom on focus */
+}
+#picker-no-results { margin: 0; font-size: 14px; color: var(--muted); }
+#picker-no-results:empty { position: absolute; }
+#picker-results .card[hidden] { display: none; }
+.picker-choices #picker-results:not(:has(.card:not([hidden]))) { min-height: 100px; } /* no matches */
+
+/* product choices: a sideways strip under the table */
+#picker-results {
+	grid-template-columns: none;
+	grid-auto-flow: column;
+	grid-auto-columns: 150px;
+	contain: inline-size;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+#picker-results .card { min-width: 0; line-height: 1.3; cursor: pointer; }
+#picker-results .card img { height: 60px; }
+
+#picker-summary {
+	max-width: 800px;
+	margin: 10px auto 0;
+	text-align: center;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+/* wide enough: product choices beside the table */
+@container (min-width: 820px) {
+	.picker-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+	#picker-results {
+		grid-auto-flow: row;
+		grid-auto-columns: auto;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: max-content;
+		contain: size;
+		overflow-y: auto;
+		flex: 1;
+		min-height: 0;
+	}
+	#picker-results .card img { height: 100px; }
+}
+
+/* phones: each table row becomes a small labelled block */
+@container (max-width: 560px) {
+	#picker-table, #picker-table tbody, #picker-table tfoot { display: block; }
+	#picker-table colgroup, #picker-table thead { display: none; }
+	#picker-table tbody tr {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		align-items: center;
+		border-top: 1px solid var(--border);
+		padding-block: 3px;
+	}
+	#picker-table tbody td { border: none; padding: 1px 3px; font-size: 14px; }
+	#picker-table tbody td:first-child { font-weight: bold; }
+	#picker-table tbody .picker-picked { grid-column: 2 / -1; }
+	#picker-table tbody td:nth-child(n+3)::before {
+		content: attr(data-label);
+		display: block;
+		color: var(--muted);
+		font-size: 11px;
+		line-height: 1.2;
+	}
+	#picker-table .card { height: 46px; padding-block: 1px; }
+	#picker-table .card img { width: 36px; height: 40px; }
+	#picker-table .card { grid-template-columns: 36px minmax(0, 1fr); }
+	#picker-table .card .meta { display: none; }
+	#picker-table tfoot tr { display: flex; justify-content: space-between; }
+	#picker-table tfoot th, #picker-table tfoot td { display: block; flex: 1; padding-block: 5px; }
+	#picker-table tfoot td { flex: 0 0 auto; }
+	#picker-table tfoot td:last-child { display: none; }
+	#picker-results { grid-auto-columns: 130px; padding: 6px; gap: 6px; }
+	#picker-results .card { padding: 6px; gap: 1px; font-size: 12px; }
+	#picker-results .card img { height: 40px; }
+	#picker-results .card .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	#picker-results .card .meta { display: none; }
+	#picker-summary { font-size: 13px; margin-top: 6px; }
+}
+
+/* short phones: drop the pictures so the pinned figure still leaves room for text */
+@media (max-width: 900px) and (max-height: 700px) {
+	#picker-table .card { display: block; height: 34px; }
+	#picker-table .card img,
+	#picker-results .card img { display: none; }
+	#picker-table .card .price-line { justify-content: flex-start; }
 }
 
 
@@ -398,13 +644,6 @@ td {
     font-size: 20px;
 }
 
-#break-even-section .be-methodology {
-    color: #777;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 24px;
-}
-
 @media (max-width: 950px) {
     #break-even-section .be-main-layout {
         grid-template-columns: 130px minmax(0, 1fr);
@@ -668,4 +907,195 @@ td {
 #break-even-section .be-cost-summary {
     border-top: 1.5px dashed #b9b4c4;
     margin-top: 4px;
+}
+
+
+/* ---------- Introduction ---------- */
+
+body > .intro {
+	min-height: 100vh;
+	min-height: 100svh;
+	margin-block: -40px 0; /* cancels the body margin so it fills exactly one screen */
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+.intro > * { margin: 0; animation: intro-in 0.6s ease-out both; }
+.intro h1 {
+	margin-top: auto; /* with the source note's auto margin, centres the block */
+	font-size: clamp(40px, min(9vw, 13vh), 80px);
+	line-height: 1.1;
+	text-wrap: balance;
+}
+.intro-lede {
+	max-width: 32em;
+	margin-top: 24px;
+	font-size: clamp(18px, 2.4vw, 22px);
+	animation-delay: 0.15s;
+}
+.intro-lede strong {
+	color: #36399a;
+	background: var(--highlight);
+	border-radius: 4px;
+	padding: 0 5px;
+	font-size: 1.15em;
+	white-space: nowrap;
+}
+.intro-question {
+	margin-top: 32px;
+	color: #36399a;
+	font-size: clamp(24px, 4vw, 34px);
+	line-height: 1.25;
+	text-wrap: balance;
+	animation-delay: 0.35s;
+}
+.intro-scroll {
+	margin-top: 20px;
+	padding: 8px;
+	color: #a77bca;
+	animation-delay: 0.55s;
+}
+.intro-scroll svg {
+	display: block;
+	width: 32px;
+	height: 32px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.intro .intro-source {
+	margin-top: auto;
+	padding-top: 16px;
+	color: var(--muted);
+	font-size: 12px;
+	animation-delay: 0.55s;
+}
+@keyframes intro-in {
+	from { opacity: 0; translate: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.intro > * { animation: none; }
+}
+
+/* ---------- Break-even takeaway and transition ---------- */
+
+#be-takeaway,
+#break-even-section .be-transition {
+    max-width: 800px;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+}
+
+#be-takeaway {
+    min-height: 3lh; /* reserved so changing values don't move the page */
+    margin-block: 20px 0;
+    font-size: 22px;
+}
+
+#be-takeaway strong {
+    color: var(--be-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+#break-even-section .be-transition {
+    margin-block: 56px 0;
+    padding-top: 40px;
+    border-top: 1px solid var(--be-border);
+}
+
+/* Pull the next heading closer so the story reads as continuous. */
+#break-even-section + .calorie-visualizations {
+    margin-top: -4px;
+}
+
+@media (max-width: 750px) {
+    #be-takeaway {
+        min-height: 5lh;
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 360px) {
+    #be-takeaway {
+        min-height: 7lh;
+    }
+}
+
+/* ---------- Break-even story ---------- */
+
+/* narration above the graphic; the empty steps sit behind it and set the scroll length */
+#be-story { display: grid; }
+#be-story .scrolly-graphic,
+#be-story .scrolly-steps { grid-area: 1 / 1; min-width: 0; }
+#be-story .scrolly-steps { pointer-events: none; }
+#be-story .scrolly-step { min-height: 50vh; }
+#be-story .scrolly-step:first-child { min-height: 80vh; }
+#be-story .scrolly-step:nth-child(2) { min-height: 90vh; }
+#be-story .scrolly-step:last-child { min-height: 110vh; }
+#be-story .scrolly-figure { display: block; }
+
+#break-even-section h2,
+.be-narration p { text-align: center; }
+
+.be-narration p { margin: 0 0 12px; }
+
+/* if the story script never starts, don't leave a long, unchanging scroll */
+#be-story:not(.is-ready) .scrolly-steps { display: none; }
+#be-story:not(.is-ready) .scrolly-figure { position: static; min-height: 0; }
+
+/* too small to pin: an ordinary section with all the text */
+#be-story.is-static .scrolly-steps { display: none; }
+#be-story.is-static .scrolly-figure { min-height: 0; padding: 0; }
+
+/* pinned: one paragraph at a time, and everything compact enough for one screen */
+#be-story.is-ready:not(.is-static) .scrolly-figure {
+    display: flex;
+    flex-direction: column;
+    padding-block: 8px;
+}
+#be-story.is-ready:not(.is-static) {
+    h2 { margin: 0 0 6px; line-height: 1.25; }
+    .be-narration { display: grid; margin-bottom: 8px; }
+    .be-narration p {
+        grid-area: 1 / 1;
+        margin: 0;
+        min-height: 2lh;
+        line-height: 1.45;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    .be-narration p.is-active { opacity: 1; }
+    .be-main-layout { margin-top: 6px; }
+    .be-chart-panel { padding-top: 0; }
+    .break-even-quantity-control { margin-top: 8px; }
+    .be-filling-picker { gap: 10px; padding-top: 0; }
+    .be-filling-card { font-size: 14px; gap: 4px; padding-bottom: 6px; }
+    .be-filling-card img { aspect-ratio: 16 / 10; }
+
+    .be-shopping-panel { margin-top: 0; }
+    /* the receipt grows a little where the window has height to spare */
+    .be-receipt { padding: clamp(16px, calc(16px + (100vh - 660px) / 10), 28px) 16px; line-height: 1.3; }
+    .be-receipt h3 { margin: 0; font-size: 18px; }
+    #be-receipt-store { margin-top: 2px; font-size: 16px; }
+    #break-even-basket-description { margin: 0; padding-bottom: 6px; }
+    .be-ingredient { padding: clamp(4px, calc(4px + (100vh - 660px) / 24), 10px) 0; }
+    .be-ingredient-info { gap: 0; }
+    .be-ingredient-info strong,
+    .be-ingredient-detail { line-height: 1.25; }
+    .be-cost-summary { padding-top: 4px; margin-top: 0; }
+    .be-cost-row { padding: 3px 0; font-size: 14px; }
+    .be-savings-row { margin-top: 4px; padding: 6px 10px; }
+
+    /* keep room for the preparation-time rows */
+    #be-time-row[hidden],
+    #be-adjusted-row[hidden] { display: flex !important; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #be-story .be-narration p { transition: none !important; }
 }

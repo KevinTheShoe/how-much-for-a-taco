@@ -1,4 +1,5 @@
 import data from './data/picker.json' with { type: 'json' };
+import { scrollytelling } from './scrollytelling.js';
 
 
 let picker_row = 'shell';
@@ -8,6 +9,9 @@ let picker = {
 	'cheese': data.cheese[0],
 	'lettuce': data.lettuce[0],
 }
+
+
+const search = document.getElementById('picker-search');
 
 
 // element factories
@@ -70,6 +74,7 @@ function updateTable() {
 	const max = Math.floor(Math.max(...Object.values(servings)));
 	let total = 0;
 	let tacos = max;
+	let per_taco_total = 0;
 
 	// update each row
 	for (const key in picker) {
@@ -82,7 +87,18 @@ function updateTable() {
 			mult++;
 		}
 
-		row.querySelector('.picker-picked').replaceChildren(productCard(item));
+		const card = productCard(item);
+		// the card in the table only displays the choice; the row is the control
+		card.removeAttribute('tabindex');
+		card.removeAttribute('role');
+		row.querySelector('.picker-picked').replaceChildren(card);
+
+		// one package on its own, and the share of its price used by one taco
+		const per_taco = item.price / servings[key];
+		per_taco_total += per_taco;
+		row.querySelector('.picker-per-package').textContent = Math.floor(servings[key]);
+		row.querySelector('.picker-per-taco').textContent = money(per_taco);
+
 		row.querySelector('.picker-mult').textContent = `x ${mult}`;
 		row.querySelector('.picker-cost').textContent = money(item.price * mult);
 		row.querySelector('.picker-tacos').textContent = Math.floor(servings[key] * mult);
@@ -90,6 +106,8 @@ function updateTable() {
 		total += item.price * mult;
 		tacos = Math.min(tacos, Math.floor(servings[key] * mult));
 	}
+
+	document.getElementById('picker-taco-total').textContent = money(per_taco_total);
 
 	// compare total cost to taco bell
 	const tb_price = 1.99;
@@ -118,7 +136,24 @@ function rowClick(el) {
 	el.classList.add('picker-active-row');
 	// change results to corresponding data
 	document.getElementById('picker-results').replaceChildren(...data[picker_row].map(productCard));
+	// a new ingredient starts with an unfiltered list
+	search.value = '';
+	filterProducts();
 	highlightPicked();
+}
+
+// show only the cards whose product name or store contains the search text
+function filterProducts() {
+	const query = search.value.trim().toLowerCase();
+	let shown = 0;
+	for (const card of document.querySelectorAll('#picker-results .card')) {
+		const matches = ['.name', '.meta'].some((part) =>
+			card.querySelector(part).textContent.toLowerCase().includes(query));
+		card.hidden = !matches;
+		if (matches) shown++;
+	}
+	document.getElementById('picker-no-results').textContent = shown ? '' : 'No products match your search.';
+	document.getElementById('picker-results').scrollTo(0, 0);
 }
 
 function highlightPicked() {
@@ -130,6 +165,8 @@ function highlightPicked() {
 	});
 }
 
+
+search.addEventListener('input', filterProducts);
 
 // row click event handlers
 document.querySelectorAll('[data-picker-row]').forEach((el) => {
@@ -146,5 +183,29 @@ document.getElementById('picker-results').addEventListener('click', e => {
 });
 
 
+// keyboard equivalents of the clicks above
+function activateOnKey(node) {
+	node.addEventListener('keydown', e => {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		e.preventDefault();
+		e.target.click();
+	});
+}
+document.querySelectorAll('[data-picker-row]').forEach(activateOnKey);
+activateOnKey(document.getElementById('picker-results'));
+
+
 updateTable();
 rowClick(document.querySelector('[data-picker-row="shell"]')); // hacky but we're short on time
+
+// rows become controls only once the story reaches the last step
+scrollytelling(document.getElementById('picker-story'), {
+	onStage(stage, last) {
+		const interactive = stage === last;
+		document.getElementById('picker-story').classList.toggle('is-interactive', interactive);
+		document.querySelectorAll('[data-picker-row]').forEach((row) => {
+			if (interactive) row.tabIndex = 0;
+			else row.removeAttribute('tabindex');
+		});
+	},
+});
