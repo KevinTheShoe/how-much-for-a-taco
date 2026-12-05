@@ -937,9 +937,6 @@ body > .intro {
 }
 .intro-lede strong {
 	color: #36399a;
-	background: var(--highlight);
-	border-radius: 4px;
-	padding: 0 5px;
 	font-size: 1.15em;
 	white-space: nowrap;
 }
