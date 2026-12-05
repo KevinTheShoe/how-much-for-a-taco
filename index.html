@@ -15,6 +15,7 @@
 	<body>
 		<header class="intro">
 			<h1>How Much for a Taco?</h1>
+			<p class="intro-authors">By Korah Coulter, Joe Looney, Kevin Shu, and Isabella Van Vliet</p>
 			<p class="intro-lede">Fast food is supposed to be cheap, but prices have been rising. A Taco Bell taco that cost <strong>69 cents in 2002</strong> now costs <strong>$1.99 in 2026</strong>.</p>
 			<p class="intro-question"><strong>But would it be cheaper to make it yourself?</strong></p>
 			<p class="intro-source">Current prices reflect Boulder, Colorado.</p>
@@ -263,6 +264,8 @@
 
     </div>
 
+    <p id="be-takeaway" aria-live="polite" aria-atomic="true"></p>
+
     </div>
     </div>
 
@@ -274,7 +277,6 @@
     </div>
     </div>
 
-    <p id="be-takeaway" aria-live="polite" aria-atomic="true"></p>
 
     <p class="be-transition">
         So let's say you do decide to eat out. How can you
@@ -292,75 +294,97 @@
 
 
 
-<section class="calorie-visualizations">
+<section class="calorie-visualizations story-section">
     <h2>Which Taco Bell Item Gives You the Most Calories per Dollar?</h2>
     <p>
-        One way to measure value is by looking at how many
-        calories you get for every dollar you spend. Let's see
-        how Taco Bell's menu items compare.
+        Not all menu items give you the same amount of food for
+        your money. Let's see how Taco Bell's menu items compare.
     </p>
-    <div class="interactive-chart"
-         id="calories-per-dollar"></div>
+    <ul class="chart-key">
+        <li><span class="key-best"></span>Most calories per dollar</li>
+        <li><span class="key-reference"></span>Crunchy Taco</li>
+        <li><span class="key-other"></span>Other items</li>
+    </ul>
+    <div class="interactive-chart">
+        <div id="calories-per-dollar"></div>
+    </div>
+    <p class="takeaway" id="calories-takeaway"></p>
+    <p class="chart-note">Calories per dollar measures food energy for the money, not nutritional quality.</p>
+
+    <div class="story-transition">
+        <p class="transition-question">But what if you decide to cook at home?</p>
+        <p>We've seen how much you can save by making your own tacos, but could you save even more by shopping somewhere else?</p>
+    </div>
 </section>
 
-<section class="grocery-visualizations">
-    <h2>Where should you buy your ingredients?</h2>
-
+<section class="grocery-visualizations story-section">
+    <h2>Where Should You Buy Your Ingredients?</h2>
     <p>
-        Compare the estimated cost of recreating Taco Bell
-        menu items at different grocery stores.
+        Buying the same ingredients at different grocery stores can
+        change how much your homemade meal costs. Let's compare the
+        average cost of recreating Taco Bell menu items across
+        grocery stores.
     </p>
 
-    <div class="interactive-chart"
-         id="grocery-store-comparison">
-<img src="visualizations/grocery_store_comparison.svg" alt="Grocery store cost comparison" style="width: 100%; height: auto;">
-</div>
-
+    <div class="interactive-chart" id="grocery-store-comparison">
+        <div class="chart-wide">
+            <img src="visualizations/grocery_store_comparison.svg" alt="Bar chart of the total ingredient cost of making one of each menu item: King Soopers $25.28, Safeway $26.90, Whole Foods $42.16">
+        </div>
+    </div>
     <p class="chart-note">
-        Costs represent the estimated value of ingredients
-        consumed, not the total checkout price. Missing
-        ingredient prices may be estimated using the
-        median across grocery stores.
+        Bars total the <strong>ingredient cost</strong> of making one of each menu item
+        (only the portions used), so the store ranking matches the average per item. The <strong>checkout cost</strong> of buying whole
+        packages would be higher. Missing ingredient prices may be estimated
+        using the median across grocery stores.
     </p>
+    <p class="takeaway" id="grocery-takeaway"></p>
 
-    <div class="interactive-chart"
-         id="menu-item-cost-heatmap">
-<img src="visualizations/menu_item_cost_heatmap.svg" alt="Menu item cost heatmap" style="width: 100%; height: auto;">
-</div>
-
-    <div class="interactive-chart"
-         id="ingredient-cost-breakdown">
-<iframe src="visualizations/ingredient_cost_breakdown.html" title="Interactive ingredient cost breakdown" style="width: 100%; height: 1600px; border: none;" loading="lazy"></iframe>
-</div>
+    <p class="story-transition transition-question">But is the cheapest grocery store overall also the cheapest for your favorite Taco Bell order?</p>
 </section>
 
+<section class="heatmap-section story-section">
+    <h2>Does It Depend on What You're Making?</h2>
+    <p>
+        The cheapest place to buy ingredients might depend on what's
+        on the menu. Let's compare the cost of making individual Taco
+        Bell items across grocery stores.
+    </p>
 
+    <div class="interactive-chart" id="menu-item-cost-heatmap">
+        <div class="chart-wide">
+            <img src="visualizations/menu_item_cost_heatmap.svg" alt="Heatmap of ingredient cost for each menu item at King Soopers, Safeway and Whole Foods">
+        </div>
+    </div>
+    <p class="takeaway" id="heatmap-takeaway"></p>
 
-		
+    <p class="story-transition transition-question">Why does making the same meal cost more at some grocery stores than others?</p>
+</section>
 
+<section class="breakdown-section story-section">
+    <h2>What's Driving the Price Differences?</h2>
+    <p>
+        Let's break down the cost of individual ingredients to see
+        which ones contribute most to the price of your meal.
+    </p>
+    <p class="chart-note">This breakdown uses King Soopers prices (the cheapest store overall), so it shows what makes a meal expensive rather than how stores differ. Hover or tap a bar section for details.</p>
 
+    <div class="interactive-chart" id="ingredient-cost-breakdown">
+        <iframe src="visualizations/ingredient_cost_breakdown.html" title="Interactive ingredient cost breakdown" loading="lazy"></iframe>
+    </div>
+    <p>Explore the ingredient costs to see where you could save money on your next grocery trip.</p>
+</section>
 
+<section class="conclusion story-section">
+    <h2>So, How Much for a Taco?</h2>
+    <p>As it turns out, the answer isn't quite that simple.</p>
+    <p>How many tacos you're making, where you shop, and how much you value your time all play a role in determining whether cooking at home is cheaper.</p>
+    <p class="conclusion-final"><strong>Sometimes the best deal is at Taco Bell. Sometimes it's in your own kitchen.</strong></p>
+</section>
 
 
 <script type="module" src="index.js"></script>
 
-<script>
-    const groceryCharts = {
-
-        "calories-per-dollar":
-            "calories_per_dollar.json",
-        
-        
-        };
-
-    Object.entries(groceryCharts).forEach(([id, file]) => {
-        vegaEmbed(
-            "#" + id,
-            "./visualizations/" + file,
-            { actions: false }
-        ).catch(console.error);
-    });
-</script>
+<script type="module" src="story.js"></script>
 <script type="module" src="visualizations/break_even_analysis.js"></script>
 </body>
 </html>
