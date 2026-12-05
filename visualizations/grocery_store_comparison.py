@@ -307,8 +307,13 @@ for row in range(n_rows):
 ax.set_xlim(-0.5, n_cols - 0.5)
 ax.set_ylim(n_rows - 0.5, -0.5)   # first item at the top
 
+# Proper store names for display (the data uses lowercase keys)
+store_display = {"kingsoopers": "King Soopers", "safeway": "Safeway", "wholefoods": "Whole Foods"}
+def display_name(store):
+	return store_display.get(store.lower(), store.replace("_", " ").title())
+
 ax.set_xticks(range(n_cols))
-ax.set_xticklabels([s.replace("_", " ").title() for s in heat.columns], fontsize=11)
+ax.set_xticklabels([display_name(s) for s in heat.columns], fontsize=11)
 ax.xaxis.tick_top()
 ax.set_yticks(range(n_rows))
 ax.set_yticklabels(heat.index, fontsize=10)
@@ -321,14 +326,23 @@ for col, store_name in enumerate(heat.columns):
 	ax.add_patch(plt.Rectangle((col - 0.3, -0.62), 0.6, 0.08,
 		facecolor=store_colors[store_name], clip_on=False))
 
-# Count how many items each store wins
+# Count how many items each store is cheapest for, most wins first
 wins = heat.idxmin(axis=1).value_counts().reindex(heat.columns).fillna(0).astype(int)
-win_text = ", ".join(f"{s.replace('_', ' ').title()} {n}" for s, n in wins.items())
+wins = wins.sort_values(ascending=False)
+win_parts = []
+for i, (store, n) in enumerate(wins.items()):
+	count = "none" if n == 0 else str(n)
+	if i == 0:
+		win_parts.append(f"{display_name(store)} is cheapest for {count} of {n_rows} items")
+	else:
+		win_parts.append(f"{display_name(store)} for {count}")
+win_text = ", ".join(win_parts[:-1]) + ", and " + win_parts[-1] if len(win_parts) > 1 else win_parts[0]
 
 ax.set_title("Which store is cheapest for each Taco Bell item?",
 	loc="left", fontsize=15, fontweight="bold", pad=74)
 ax.text(0, 1.0 + 1.0 / n_rows,
-	f"Ingredient cost per item. Colored = cheapest store for that item.\nItems won: {win_text}",
+	"Ingredient cost per item. Colored = cheapest store for that item.\n"
+	f"{win_text}.",
 	transform=ax.transAxes, fontsize=10, color="#555555", linespacing=1.5)
 
 plt.tight_layout()
