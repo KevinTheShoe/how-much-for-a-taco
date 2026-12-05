@@ -173,7 +173,7 @@ td {
     --be-border: #e1dce9;
 
     width: 100%;
-    max-width: 1100px;
+    max-width: 1240px;
     margin: 60px auto;
     box-sizing: border-box;
 }
@@ -185,37 +185,6 @@ td {
 #break-even-section .be-introduction {
     line-height: 1.65;
     margin-bottom: 24px;
-}
-
-#break-even-section .break-even-strategies {
-    display: flex;
-    gap: 0;
-    margin: 22px 0;
-}
-
-#break-even-section .break-even-strategies button {
-    flex: 1;
-    padding: 12px 18px;
-    border: 1px solid var(--be-primary);
-    background: white;
-    color: var(--be-primary);
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-#break-even-section .break-even-strategies button:first-child {
-    border-radius: 7px 0 0 7px;
-}
-
-#break-even-section .break-even-strategies button:last-child {
-    border-radius: 0 7px 7px 0;
-    border-left: none;
-}
-
-#break-even-section .break-even-strategies button.active {
-    background: var(--be-primary);
-    color: white;
 }
 
 #break-even-section .break-even-stats {
@@ -251,7 +220,7 @@ td {
 
 #break-even-section .be-main-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr) minmax(0, 340px);
     gap: 24px;
     align-items: start;
 }
@@ -276,11 +245,20 @@ td {
     cursor: pointer;
 }
 
+#break-even-section .be-time-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 28px;
+    row-gap: 4px;
+    margin-bottom: 8px;
+}
+
 #break-even-section .be-time-note {
     color: #777;
     font-size: 12px;
     line-height: 1.5;
-    margin: 7px 0 20px;
+    margin: 0;
 }
 
 #break-even-chart {
@@ -369,8 +347,7 @@ td {
     line-height: 1.4;
 }
 
-#break-even-section .be-ingredient-detail,
-#break-even-section .be-ingredient-store {
+#break-even-section .be-ingredient-detail {
     color: #777;
     font-size: 12px;
     line-height: 1.4;
@@ -421,9 +398,27 @@ td {
     margin-top: 24px;
 }
 
+@media (max-width: 950px) {
+    #break-even-section .be-main-layout {
+        grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    #break-even-section .be-shopping-panel {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 750px) {
     #break-even-section .be-main-layout {
         grid-template-columns: 1fr;
+    }
+
+    #break-even-section .be-filling-picker {
+        flex-direction: row;
+    }
+
+    #break-even-section .be-filling-card {
+        flex: 1;
     }
 
     #break-even-section .break-even-stats strong {
@@ -545,43 +540,125 @@ td {
 }
 
 
-/* Break-even filling dropdown */
+/* Break-even filling cards */
 
-#break-even-section .be-chart-controls {
+#break-even-section .be-filling-picker {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
 }
 
-#break-even-section .be-chart-controls .be-time-toggle {
-    margin: 0;
-}
-
-#break-even-section .be-filling-control {
+#break-even-section .be-filling-card {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#break-even-section #be-filling-type {
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    color: #333333;
-    background-color: white;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    padding: 8px 12px;
-    min-width: 145px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 6px 6px 10px;
+    border: 1px solid var(--be-border);
+    border-radius: 10px;
+    background: white;
+    color: #222;
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgba(54, 57, 154, 0.06);
 }
 
-#break-even-section #be-filling-type:focus {
-    outline: 2px solid #a77bca;
-    outline-offset: 1px;
+#break-even-section .be-filling-card:hover {
+    border-color: var(--be-secondary);
 }
 
+#break-even-section .be-filling-card.active {
+    border: 2px solid var(--be-primary);
+    padding: 5px 5px 9px;
+    background: #eee9f8;
+    color: var(--be-primary);
+}
+
+#break-even-section .be-filling-card:focus-visible {
+    outline: 2px solid var(--be-secondary);
+    outline-offset: 2px;
+}
+
+#break-even-section .be-filling-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+/* Receipt: zigzag torn edges and dashed dividers */
+
+/* The outer panel only casts the shadow, so the
+   shadow follows the zigzag cut into the inner receipt. */
+#break-even-section .be-shopping-panel {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    filter:
+        drop-shadow(0 0 0.75px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+}
+
+/* Lift the receipt slightly when it sits beside the chart. */
+@media (min-width: 951px) {
+    #break-even-section .be-shopping-panel {
+        margin-top: -32px;
+    }
+}
+
+#break-even-section .be-receipt {
+    --tooth: 16px;                       /* width of one tooth */
+    --tooth-h: calc(var(--tooth) / 2);   /* height of one tooth */
+
+    background: #faf9fd;
+    padding: calc(20px + var(--tooth-h)) 20px;
+
+    -webkit-mask:
+        linear-gradient(#000 0 0)
+            0 var(--tooth-h) / 100% calc(100% - 2 * var(--tooth-h))
+            no-repeat,
+        conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0)
+            0 0 / var(--tooth) var(--tooth-h) repeat-x,
+        conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0)
+            0 100% / var(--tooth) var(--tooth-h) repeat-x;
+    mask:
+        linear-gradient(#000 0 0)
+            0 var(--tooth-h) / 100% calc(100% - 2 * var(--tooth-h))
+            no-repeat,
+        conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0)
+            0 0 / var(--tooth) var(--tooth-h) repeat-x,
+        conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0)
+            0 100% / var(--tooth) var(--tooth-h) repeat-x;
+}
+
+#be-receipt-store {
+    margin: 10px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+}
+
+#break-even-section .be-cost-row {
+    font-size: 15px;
+}
+
+#break-even-basket-description {
+    padding-bottom: 12px;
+    border-bottom: 1.5px dashed #b9b4c4;
+    margin-bottom: 4px;
+}
+
+#break-even-section .be-ingredient:last-child {
+    border-bottom: none;
+}
+
+#break-even-section .be-cost-summary {
+    border-top: 1.5px dashed #b9b4c4;
+    margin-top: 4px;
+}

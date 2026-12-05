@@ -13,22 +13,18 @@ MAX_TACOS = 100
 
 RECIPE = {
     "shell": {
-        "file": "shells.json",
         "serving": Fraction(1),
         "unit": "count",
     },
     "filling": {
-        "file": "fillings.json",
         "serving": Fraction(3, 2),
         "unit": "ounces",
     },
     "lettuce": {
-        "file": "lettuces.json",
         "serving": Fraction(1, 2),
         "unit": "ounces",
     },
     "cheese": {
-        "file": "cheeses.json",
         "serving": Fraction(1, 2),
         "unit": "ounces",
     }
@@ -50,10 +46,14 @@ def identify_chain(store):
 def load_products():
     ingredients = {}
 
+    # picker.json holds every ingredient's products,
+    # keyed by ingredient name.
+    picker = json.loads(
+        (DATA / "picker.json").read_text()
+    )
+
     for ingredient, recipe in RECIPE.items():
-        raw = json.loads(
-            (DATA / recipe["file"]).read_text()
-        )
+        raw = picker[ingredient]
 
         products = []
 
@@ -290,6 +290,9 @@ def filling_matches(product, filling_type):
     if filling_type == "any_meat":
         return meat
 
+    if filling_type == "chicken":
+        return meat and "chicken" in name
+
     if filling_type == "ground_beef":
         return (
             meat
@@ -413,6 +416,7 @@ if __name__ == "__main__":
         "ground_beef",
         "ground_turkey",
         "any_meat",
+        "chicken",
         "vegetarian"
     ]
 

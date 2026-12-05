@@ -1,26 +1,13 @@
-from palette import (
-    COST_GRADIENT,
-    FOOTNOTE,
-    GRID,
-    INGREDIENT_COLORS,
-    LAVENDER,
-    MUTED_TEXT,
-    OUTLINE,
-    PURPLE,
-    TEXT,
-)
-
-# Grocery ingredient cost analysis
-# Generates interactive Altair visualizations.
-
 from pathlib import Path
-import altair as alt
+import matplotlib
+
+matplotlib.use("Agg")
 
 OUT = Path(__file__).resolve().parent
 
 import pandas as pd
 import numpy as np
-
+import matplotlib.pyplot as plt
 import re
 import warnings
 
@@ -244,399 +231,412 @@ summary = pd.DataFrame({
 print(f"Taco Bell menu price for one of each item: ${taco_bell_total:.2f}")
 summary
 
-# Grocery store cost comparison
+fig, ax = plt.subplots(figsize=(10, 0.55 * len(totals) + 2))
 
-def store_name(name):
-    return name.replace("_", " ").title()
-
-
-def save_chart(chart, filename, label_size=10):
-    chart = (
-        chart.configure(font="DejaVu Sans")
-        .configure_view(stroke=None)
-        .configure_axis(
-            labelFontSize=label_size,
-            titleFontSize=12,
-            labelLimit=350,
-            gridColor=GRID,
-            domainColor=TEXT
-        )
-        .configure_title(
-            fontSize=15,
-            fontWeight="bold",
-            anchor="start",
-            subtitleFontSize=10,
-            subtitleColor=MUTED_TEXT
-        )
-        .configure_legend(
-            labelFontSize=9
-        )
-    )
-    chart.save(str(OUT / filename))
-    print(f"Created {filename}")
-
-
+# * marks stores where some ingredient prices had to be estimated
 estimated = missing_per_store.reindex(totals.index)
+store_names = [s.replace("_", " ").title() + ("*" if estimated[s] > 0 else "") for s in totals.index]
+colors = ["#2a9d8f" if i == 0 else "#c9c9c9" for i in range(len(totals))]
 
-store_names = [
-    store_name(s) + ("*" if estimated[s] > 0 else "")
-    for s in totals.index
-]
+bars = ax.barh(store_names, totals.values, color=colors, height=0.6)
+ax.invert_yaxis()
 
-comparison = pd.DataFrame({
-    "store": store_names,
-    "cost": totals.values,
-    "color": [
-        PURPLE if i == 0 else LAVENDER
-        for i in range(len(totals))
-    ]
-})
+# value labels at the end of each bar
+for bar, value in zip(bars, totals.values):
+	ax.text(value + totals.max() * 0.01, bar.get_y() + bar.get_height() / 2,
+		f"${value:.2f}", va="center", fontsize=11)
 
-base = alt.Chart(comparison).encode(
-    y=alt.Y(
-        "store:N",
-        sort=store_names,
-        title=None,
-        axis=alt.Axis(
-            ticks=False,
-            domain=False,
-            labelFontSize=11
-        )
-    ),
-    x=alt.X(
-        "cost:Q",
-        title="Total ingredient cost ($)",
-        axis=alt.Axis(format="$,.0f"),
-        scale=alt.Scale(
-            domain=[0, float(totals.max() * 1.15)],
-            nice=False
-        )
-    )
-)
+ax.set_title("Which grocery store has the cheapest overall prices for recreating Taco Bell items?",
+	loc="left", fontsize=15, fontweight="bold", pad=28)
+ax.text(0, 1.02,
+	f"Ingredient cost to make one of each of the {len(taco)} menu items "
+	f"(Taco Bell would charge ${taco_bell_total:.2f})",
+	transform=ax.transAxes, fontsize=11, color="#555555")
 
-bars = base.mark_bar(size=36).encode(
-    color=alt.Color(
-        "color:N",
-        scale=None,
-        legend=None
-    )
-)
-
-labels = base.mark_text(
-    align="left",
-    dx=6,
-    fontSize=11
-).encode(
-    text=alt.Text("cost:Q", format="$.2f")
-)
-
-subtitle = [
-    f"Ingredient cost to make one of each of the {len(taco)} menu items "
-    f"(Taco Bell would charge ${taco_bell_total:.2f})"
-]
-
-chart = (bars + labels).properties(
-    width=760,
-    height=60 * len(totals),
-    title=alt.TitleParams(
-        text="Which grocery store has the cheapest overall prices for recreating Taco Bell items?",
-        subtitle=subtitle
-    )
-)
+ax.set_xlabel("Total ingredient cost ($)")
+ax.xaxis.set_major_formatter(lambda x, pos: f"${x:.0f}")
+for side in ("top", "right", "left"):
+	ax.spines[side].set_visible(False)
+ax.tick_params(axis="y", length=0, labelsize=11)
+ax.grid(axis="x", color="#eeeeee")
+ax.set_axisbelow(True)
+ax.set_xlim(0, totals.max() * 1.15)
 
 if (estimated > 0).any():
-    footnote = alt.Chart(pd.DataFrame({
-        "note": [
-            "* Some ingredients not sold at this store; "
-            "priced at the all-store median"
-        ]
-    })).mark_text(
-        align="left",
-        color=FOOTNOTE,
-        fontSize=9
-    ).encode(
-        x=alt.value(0),
-        text="note:N"
-    ).properties(
-        width=760,
-        height=20
-    )
+	ax.text(0, -0.08 - 0.6 / len(totals), "* Some ingredients not sold at this store; priced at the all-store median",
+		transform=ax.transAxes, fontsize=9, color="#777777", va="top")
 
-    chart = alt.vconcat(chart, footnote)
+plt.tight_layout()
+fig.savefig(OUT / "grocery_store_comparison.svg", bbox_inches="tight")
+plt.close(fig)
 
-save_chart(chart, "grocery_store_comparison.json", 11)
+cheapest = totals.index[0]
+print(f"Cheapest: {cheapest} at ${totals.iloc[0]:.2f}, "
+	f"{(1 - totals.iloc[0] / totals.iloc[-1]) * 100:.0f}% less than the most expensive store ({totals.index[-1]}).")
 
-
-# Menu item cost heatmap
-
+# Rows = menu items (cheapest at top), columns = stores (cheapest overall on the left)
 heat = item_costs[totals.index]
 heat = heat.loc[heat.mean(axis=1).sort_values().index]
 
-wins = (
-    heat.idxmin(axis=1)
-    .value_counts()
-    .reindex(heat.columns)
-    .fillna(0)
-    .astype(int)
-)
+# One color per store. A cell is filled with its store's color only if that store is the cheapest for the item.
+store_palette = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#9b6a3c"]
+store_colors = dict(zip(heat.columns, store_palette))
 
-win_text = ", ".join(
-    f"{store_name(s)} {n}"
-    for s, n in wins.items()
-)
+def text_color_for(hex_color):
+	# Dark text on light fills, white text on dark fills
+	r, g, b = (int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+	luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+	return "#191919" if luminance > 0.45 else "white"
 
-threshold = (
-    heat.values.min()
-    + (heat.values.max() - heat.values.min()) * 0.6
-)
+n_rows, n_cols = heat.shape
+fig, ax = plt.subplots(figsize=(1.6 * n_cols + 4, 0.45 * n_rows + 2))
 
-rows = []
+for row in range(n_rows):
+	cheapest_col = heat.iloc[row].values.argmin()
+	for col in range(n_cols):
+		value = heat.iloc[row, col]
+		is_best = col == cheapest_col
+		fill = store_colors[heat.columns[col]] if is_best else "#f3f3f3"
+		# Each cell is a rectangle with a white border, which leaves a small gap between cells
+		ax.add_patch(plt.Rectangle((col - 0.5, row - 0.5), 1, 1,
+			facecolor=fill, edgecolor="white", linewidth=2))
+		ax.text(col, row, f"${value:.2f}", ha="center", va="center", fontsize=10,
+			color=text_color_for(fill) if is_best else "#666666",
+			fontweight="bold" if is_best else "normal")
 
-for item, values in heat.iterrows():
-    cheapest = values.idxmin()
+ax.set_xlim(-0.5, n_cols - 0.5)
+ax.set_ylim(n_rows - 0.5, -0.5)   # first item at the top
 
-    for store, cost in values.items():
-        rows.append({
-            "item": item,
-            "store": store_name(store),
-            "cost": float(cost),
-            "cheapest": store == cheapest
-        })
+# Proper store names for display (the data uses lowercase keys)
+store_display = {"kingsoopers": "King Soopers", "safeway": "Safeway", "wholefoods": "Whole Foods"}
+def display_name(store):
+	return store_display.get(store.lower(), store.replace("_", " ").title())
 
-heat_data = pd.DataFrame(rows)
+ax.set_xticks(range(n_cols))
+ax.set_xticklabels([display_name(s) for s in heat.columns], fontsize=11)
+ax.xaxis.tick_top()
+ax.set_yticks(range(n_rows))
+ax.set_yticklabels(heat.index, fontsize=10)
+ax.tick_params(length=0)
+for side in ax.spines.values():
+	side.set_visible(False)
 
-base = alt.Chart(heat_data).encode(
-    x=alt.X(
-        "store:N",
-        sort=[store_name(s) for s in heat.columns],
-        title=None,
-        axis=alt.Axis(
-            orient="top",
-            labelAngle=0,
-            ticks=False,
-            domain=False,
-            labelFontSize=11
-        )
-    ),
-    y=alt.Y(
-        "item:N",
-        sort=heat.index.tolist(),
-        title=None,
-        axis=alt.Axis(
-            ticks=False,
-            domain=False,
-            labelFontSize=10
-        )
-    )
-)
+# A short bar in each store's color under its name, so the colors are easy to match up
+for col, store_name in enumerate(heat.columns):
+	ax.add_patch(plt.Rectangle((col - 0.3, -0.62), 0.6, 0.08,
+		facecolor=store_colors[store_name], clip_on=False))
 
-cells = base.mark_rect().encode(
-    color=alt.Color(
-        "cost:Q",
-        scale=alt.Scale(
-            range=COST_GRADIENT,
-            domain=[
-                float(heat.values.min()),
-                float(heat.values.max())
-            ]
-        ),
-        legend=alt.Legend(
-            title=None,
-            format="$.2f",
-            gradientLength=260
-        )
-    )
-)
+# Count how many items each store is cheapest for, most wins first
+wins = heat.idxmin(axis=1).value_counts().reindex(heat.columns).fillna(0).astype(int)
+wins = wins.sort_values(ascending=False)
+win_parts = []
+for i, (store, n) in enumerate(wins.items()):
+	count = "none" if n == 0 else str(n)
+	if i == 0:
+		win_parts.append(f"{display_name(store)} is cheapest for {count} of {n_rows} items")
+	else:
+		win_parts.append(f"{display_name(store)} for {count}")
+win_text = ", ".join(win_parts[:-1]) + ", and " + win_parts[-1] if len(win_parts) > 1 else win_parts[0]
 
-outlines = base.transform_filter(
-    alt.datum.cheapest
-).mark_rect(
-    fillOpacity=0,
-    stroke=OUTLINE,
-    strokeWidth=1.5
-)
+ax.set_title("Which store is cheapest for each Taco Bell item?",
+	loc="left", fontsize=15, fontweight="bold", pad=74)
+ax.text(0, 1.0 + 1.0 / n_rows,
+	"Ingredient cost per item. Colored = cheapest store for that item.\n"
+	f"{win_text}.",
+	transform=ax.transAxes, fontsize=10, color="#555555", linespacing=1.5)
 
-labels = base.transform_filter(
-    ~alt.datum.cheapest
-).mark_text(
-    fontSize=10
-).encode(
-    text=alt.Text("cost:Q", format="$.2f"),
-    color=alt.condition(
-        alt.datum.cost > float(threshold),
-        alt.value("white"),
-        alt.value(OUTLINE)
-    )
-)
+plt.tight_layout()
+fig.savefig(OUT / "menu_item_cost_heatmap.svg", bbox_inches="tight")
+plt.close(fig)
 
-best_labels = base.transform_filter(
-    alt.datum.cheapest
-).mark_text(
-    fontSize=10,
-    fontWeight="bold"
-).encode(
-    text=alt.Text("cost:Q", format="$.2f"),
-    color=alt.condition(
-        alt.datum.cost > float(threshold),
-        alt.value("white"),
-        alt.value(OUTLINE)
-    )
-)
+import io
+import requests
+from PIL import Image
 
-chart = (
-    cells + outlines + labels + best_labels
-).properties(
-    width=420,
-    height=alt.Step(32),
-    title=alt.TitleParams(
-        text="Which store is cheapest for each Taco Bell item?",
-        subtitle=(
-            "Ingredient cost per item. Boxed = cheapest store. "
-            f"Items won: {win_text}"
-        )
-    )
-)
-
-save_chart(chart, "menu_item_cost_heatmap.json")
-
-
-# Ingredient cost breakdown
-
+# Group the 20 ingredients into 6 types so the chart stays readable
 ingredient_groups = {
-    "Meat": ["beef", "chicken"],
-    "Cheese": [
-        "cheese", "three_cheese_blend",
-        "nacho_cheese_sauce"
-    ],
-    "Tortillas & shells": [
-        "tortilla", "shell", "chalupa_shell", "flatbread"
-    ],
-    "Sauces & sour cream": [
-        "chipotle_sauce", "sour_cream", "spicy_ranch",
-        "red_sauce", "creamy_jalapeno_sauce"
-    ],
-    "Beans, rice & potato": [
-        "beans", "seasoned_rice", "potato"
-    ],
-    "Veggies": ["lettuce", "tomato", "onions"]
+	"Meat": ["beef", "chicken"],
+	"Cheese": ["cheese", "three_cheese_blend", "nacho_cheese_sauce"],
+	"Tortillas & shells": ["tortilla", "shell", "chalupa_shell", "flatbread"],
+	"Sauces & sour cream": ["chipotle_sauce", "sour_cream", "spicy_ranch", "red_sauce", "creamy_jalapeno_sauce"],
+	"Beans, rice & potato": ["beans", "seasoned_rice", "potato"],
+	"Veggies": ["lettuce", "tomato", "onions"],
 }
 
-group_colors = INGREDIENT_COLORS
+# One picture per ingredient type: a web link or a file path in your Drive.
+# If a picture can't be loaded, that type falls back to its color below.
+group_images = {
+	"Meat": "https://media.istockphoto.com/id/174879690/photo/bolognese-sauce-background.jpg?s=612x612&w=0&k=20&c=Aal6mwDJQncJlNlB1_kaUNW2dyq-lfqD2ehEK6C0RDk=",
+	"Cheese": "https://media.istockphoto.com/id/157693713/photo/mixed-grated-cheeses.jpg?s=612x612&w=0&k=20&c=ta3n_a2sIrDSWdnDaehEbmFeffeWBY0V1HNe_sKYsxE=",
+	"Tortillas & shells": "https://as1.ftcdn.net/v2/jpg/00/80/58/02/1000_F_80580255_4OqwzNpVC7dVkx0VD8sdqPpRbqmMQ5hK.jpg",
+	"Sauces & sour cream": "https://t4.ftcdn.net/jpg/02/76/02/45/360_F_276024554_vSzzORNCZAx2P7qf78JHH9dOlwh1vgkg.jpg",
+	"Beans, rice & potato": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLXTWRw8jcc_369gwLjY4R5lCcRHR7yB3J960pcZiS3IDHi8cuxFfEHwo&s=10",
+	"Veggies": "https://img.magnific.com/free-photo/closeup-shot-fresh-green-lettuce-texture_181624-57140.jpg?semt=ais_hybrid&w=740&q=80",
+}
+group_colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 
+def load_image(src):
+	# Loads a picture from a link or a Drive path, crops it to a square, and shrinks it
+	try:
+		if src.startswith("http"):
+			# Some image sites (like Wikimedia) refuse requests that don't name a browser
+			r = requests.get(src, headers={"User-Agent": "Mozilla/5.0 (student class project)"}, timeout=20)
+			r.raise_for_status()
+			img = Image.open(io.BytesIO(r.content))
+		else:
+			img = Image.open(src)
+		img = img.convert("RGB")
+		w, h = img.size
+		side = min(w, h)
+		img = img.crop(((w - side) // 2, (h - side) // 2, (w - side) // 2 + side, (h - side) // 2 + side))
+		return np.asarray(img.resize((200, 200)))
+	except Exception as e:
+		print(f"Couldn't load picture for {src[:60]}... ({e}). Using a color instead.")
+		return None
+
+images = {group: load_image(src) for group, src in group_images.items()}
+
+# Use prices from the cheapest store (the winner of the main chart)
 store = totals.index[0]
-
-ingredient_cost = (
-    cal_matrix * (filled.loc[store] / 1000)
-)
+ingredient_cost = cal_matrix * (filled.loc[store] / 1000)
 
 by_group = pd.DataFrame({
-    group: ingredient_cost[
-        [i for i in items if i in ingredient_cost.columns]
-    ].sum(axis=1)
-    for group, items in ingredient_groups.items()
+	group: ingredient_cost[[i for i in items if i in ingredient_cost.columns]].sum(axis=1)
+	for group, items in ingredient_groups.items()
 })
+by_group = by_group.loc[by_group.sum(axis=1).sort_values(ascending=False).index]
+bar_totals = by_group.sum(axis=1).values
 
-by_group = by_group.loc[
-    by_group.sum(axis=1)
-    .sort_values(ascending=False)
-    .index
-]
+# Fixed margins (instead of tight_layout) so the picture tiles stay square.
+# The header (title, subtitle, legend) is placed in inches from the top, so it fits any figure height.
+fig, ax = plt.subplots(figsize=(11, 0.5 * len(by_group) + 3))
+fig_h = fig.get_figheight()
+from_top = lambda inches: 1 - inches / fig_h
+fig.subplots_adjust(left=0.28, right=0.97, top=from_top(1.35), bottom=0.07)
 
-group_order = list(by_group.columns)
+bar_height = 0.7
+ax.set_xlim(0, bar_totals.max() * 1.12)
+ax.set_ylim(len(by_group) - 0.5, -0.5)   # first item at the top
+ax.set_yticks(range(len(by_group)))
+ax.set_yticklabels(by_group.index)
 
-breakdown = (
-    by_group.rename_axis("item")
-    .reset_index()
-    .melt(
-        id_vars="item",
-        var_name="ingredient_group",
-        value_name="cost"
-    )
+def fill_segment(x0, width, y, img, color):
+	# Draws one bar segment, filled with repeated square tiles of a picture
+	if width <= 0:
+		return
+	box = plt.Rectangle((x0, y - bar_height / 2), width, bar_height,
+		facecolor=color if img is None else "none", edgecolor="white", linewidth=1.5, zorder=3)
+	ax.add_patch(box)
+	if img is None:
+		return
+
+	# How wide (in dollars) a square tile is, given how tall the bar is on screen
+	p0 = ax.transData.transform((0, 0))
+	p1 = ax.transData.transform((1, bar_height))
+	tile_w = abs(p1[1] - p0[1]) / abs(p1[0] - p0[0])
+
+	x = x0
+	while x < x0 + width:
+		tile = ax.imshow(img, extent=(x, x + tile_w, y + bar_height / 2, y - bar_height / 2),
+			aspect="auto", interpolation="bilinear", zorder=2)
+		tile.set_clip_path(box)   # cut the tile off at the edge of the segment
+		x += tile_w
+
+for y, item in enumerate(by_group.index):
+	left = 0
+	for group, color in zip(by_group.columns, group_colors):
+		width = by_group.loc[item, group]
+		fill_segment(left, width, y, images[group], color)
+		left += width
+	ax.text(left + bar_totals.max() * 0.01, y, f"${left:.2f}", va="center", fontsize=10)
+
+# imshow resets the axis limits, so set them again
+ax.set_xlim(0, bar_totals.max() * 1.12)
+ax.set_ylim(len(by_group) - 0.5, -0.5)
+
+fig.text(0.03, from_top(0.35), "What makes each Taco Bell item expensive to make at home?",
+	fontsize=15, fontweight="bold", va="center")
+fig.text(0.03, from_top(0.62),
+	f"Ingredient cost per item at {store.replace('_', ' ').title()} (the cheapest store), split by ingredient type",
+	fontsize=10, color="#555555", va="center")
+
+ax.set_xlabel("Ingredient cost ($)")
+ax.xaxis.set_major_formatter(lambda x, pos: f"${x:.2f}")
+for side in ("top", "right", "left"):
+	ax.spines[side].set_visible(False)
+ax.tick_params(axis="y", length=0, labelsize=10)
+ax.grid(axis="x", color="#eeeeee", zorder=0)
+ax.set_axisbelow(True)
+
+# Legend: a small picture (or color square) next to each ingredient type, under the subtitle.
+# Each item is placed right after the previous label, measured from the label's actual width,
+# so the spacing stays even with any font.
+icon_size = 0.24                      # inches
+icon_w = icon_size / fig.get_figwidth()
+legend_y = from_top(1.0)              # vertical center of the legend row
+gap = 0.03                            # space between items, as a fraction of the figure width
+renderer = fig.canvas.get_renderer()
+x = 0.03
+for group, color in zip(by_group.columns, group_colors):
+	icon = fig.add_axes([x, legend_y - icon_size / 2 / fig_h, icon_w, icon_size / fig_h])
+	if images[group] is not None:
+		icon.imshow(images[group])
+	else:
+		icon.add_patch(plt.Rectangle((0, 0), 1, 1, color=color))
+	icon.axis("off")
+	label = fig.text(x + icon_w + 0.006, legend_y, group, va="center", fontsize=9.5)
+	label_w = label.get_window_extent(renderer).width / fig.bbox.width
+	x += icon_w + 0.006 + label_w + gap
+
+plt.close(fig)
+
+# Which ingredient type costs the most across the whole menu?
+share = (by_group.sum() / by_group.sum().sum() * 100).sort_values(ascending=False).round(1)
+print("Share of total ingredient cost across the menu (%):")
+print(share)
+
+import base64
+import plotly.graph_objects as go
+
+# Reuses from the picture chart cell above: ingredient_groups, group_colors, images, by_group, ingredient_cost, store
+
+# Friendly names for the hover box
+pretty_names = {
+	"beef": "Ground beef", "chicken": "Chicken", "cheese": "Cheddar cheese",
+	"three_cheese_blend": "Three-cheese blend", "nacho_cheese_sauce": "Nacho cheese sauce",
+	"tortilla": "Flour tortilla", "shell": "Taco shell", "chalupa_shell": "Chalupa shell",
+	"flatbread": "Flatbread", "chipotle_sauce": "Chipotle sauce", "sour_cream": "Sour cream",
+	"spicy_ranch": "Spicy ranch", "red_sauce": "Red sauce", "creamy_jalapeno_sauce": "Creamy jalapeño sauce",
+	"beans": "Refried beans", "seasoned_rice": "Seasoned rice", "potato": "Potatoes",
+	"lettuce": "Lettuce", "tomato": "Tomatoes", "onions": "Onions",
+}
+
+items = list(by_group.index)
+n = len(items)
+item_totals = by_group.sum(axis=1)
+x_max = item_totals.max() * 1.15
+
+# Same layout as the picture chart: 1100 px wide, 50 px per row, header at the top
+W, H = 1100, 50 * n + 300
+M = dict(l=308, r=33, t=135, b=60)
+plot_w = W - M["l"] - M["r"]
+plot_h = H - M["t"] - M["b"]
+bar_h = 0.7                                   # bar thickness, in rows
+px_per_dollar = plot_w / x_max
+bar_px = bar_h * plot_h / n
+SCALE = 2                                     # draw pictures at 2x so they stay sharp
+
+def to_data_uri(pic):
+	# Plotly shows pictures from a text "data URI"
+	buf = io.BytesIO()
+	pic.save(buf, format="JPEG", quality=85)
+	return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+def segment_source(group, width):
+	# Builds ONE picture for a whole bar section: square tiles pasted side by side, cut to the exact width.
+	# One picture per section means no seams between tiles.
+	w_px = max(1, round(width * px_per_dollar * SCALE))
+	h_px = max(1, round(bar_px * SCALE))
+	tile = Image.fromarray(images[group]).resize((h_px, h_px))
+	strip = Image.new("RGB", (w_px, h_px))
+	for x in range(0, w_px, h_px):
+		strip.paste(tile, (x, 0))
+	return to_data_uri(strip)
+
+icon_cache = {}
+def icon_source(group):
+	if group not in icon_cache:
+		icon_cache[group] = to_data_uri(Image.fromarray(images[group]).resize((48, 48)))
+	return icon_cache[group]
+
+fig = go.Figure()
+
+for group, color in zip(by_group.columns, group_colors):
+	has_pic = images[group] is not None
+	widths, hover = [], []
+	for row, item in enumerate(items):
+		cost = by_group.loc[item, group]
+		widths.append(cost if cost > 0 else None)   # None = no segment, so nothing to hover
+
+		# Hover text: the group total, then each ingredient in it
+		lines = [f"<b>{item}</b>", f"{group}: <b>${cost:.2f}</b> ({cost / item_totals[item] * 100:.0f}% of ${item_totals[item]:.2f})"]
+		for ing in ingredient_groups[group]:
+			if ing in ingredient_cost.columns and ingredient_cost.loc[item, ing] > 0:
+				lines.append(f"&nbsp;&nbsp;• {pretty_names.get(ing, ing)}: ${ingredient_cost.loc[item, ing]:.2f}")
+		hover.append("<br>".join(lines))
+
+	# The bars are almost see-through when there's a picture, so the tiles underneath show.
+	# They are still there to catch the mouse for the hover box.
+	fig.add_trace(go.Bar(
+		x=widths, y=list(range(n)), orientation="h", width=bar_h, name=group,
+		marker=dict(color="rgba(255,255,255,0.01)" if has_pic else color, line=dict(color="white", width=1.5)),
+		hovertext=hover, hovertemplate="%{hovertext}<extra></extra>", showlegend=False,
+	))
+
+	# One tiled picture per bar section, placed under the (see-through) bar
+	if has_pic:
+		for row, item in enumerate(items):
+			start = by_group.loc[item, by_group.columns[:list(by_group.columns).index(group)]].sum()
+			width = by_group.loc[item, group]
+			if width <= 0:
+				continue
+			fig.add_layout_image(dict(
+				source=segment_source(group, width), xref="x", yref="y",
+				x=start, y=row, sizex=width, sizey=bar_h, xanchor="left", yanchor="middle",
+				sizing="stretch", layer="below",
+			))
+
+# Total at the end of each bar
+fig.add_trace(go.Scatter(
+	x=item_totals.values + x_max * 0.01, y=list(range(n)), mode="text",
+	text=[f"${t:.2f}" for t in item_totals.values], textposition="middle right",
+	hoverinfo="skip", showlegend=False, textfont=dict(size=14),
+))
+
+# Legend across the top: a picture (or color square) and a label for each ingredient type.
+# Positions are worked out in pixels from the left edge of the figure.
+CHAR_PX = 7.2                                 # rough width of one letter at size 14; raise it if labels overlap
+to_paper_x = lambda px: (px - M["l"]) / plot_w
+to_paper_y = lambda px_from_top: 1 + (M["t"] - px_from_top) / plot_h
+# Title and subtitle
+fig.add_annotation(text="<b>What makes each Taco Bell item expensive to make at home?</b>",
+	xref="paper", yref="paper", x=to_paper_x(33), y=to_paper_y(35), xanchor="left", yanchor="middle",
+	showarrow=False, font=dict(size=21))
+fig.add_annotation(
+	text=f"Ingredient cost per item at {store.replace('_', ' ').title()} (the cheapest store), "
+		"split by ingredient type. Hover a section for details.",
+	xref="paper", yref="paper", x=to_paper_x(33), y=to_paper_y(62), xanchor="left", yanchor="middle",
+	showarrow=False, font=dict(size=14, color="#555555"))
+
+legend_px_y = 100
+x_px = 33
+for group, color in zip(by_group.columns, group_colors):
+	if images[group] is not None:
+		fig.add_layout_image(dict(
+			source=icon_source(group), xref="paper", yref="paper",
+			x=to_paper_x(x_px), y=to_paper_y(legend_px_y), sizex=24 / plot_w, sizey=24 / plot_h,
+			xanchor="left", yanchor="middle", sizing="stretch", layer="above",
+		))
+	else:
+		fig.add_shape(type="rect", xref="paper", yref="paper",
+			x0=to_paper_x(x_px), x1=to_paper_x(x_px + 24),
+			y0=to_paper_y(legend_px_y + 12), y1=to_paper_y(legend_px_y - 12),
+			fillcolor=color, line=dict(width=0))
+	fig.add_annotation(
+		text=group, xref="paper", yref="paper", x=to_paper_x(x_px + 30), y=to_paper_y(legend_px_y),
+		xanchor="left", yanchor="middle", showarrow=False, font=dict(size=14),
+	)
+	x_px += 30 + len(group) * CHAR_PX + 34     # icon, label (estimated width), gap
+
+fig.update_layout(
+	width=W, height=H, margin=M, barmode="stack", hovermode="closest",
+	plot_bgcolor="white", paper_bgcolor="white",
+	font=dict(family="Arial, sans-serif", color="#191919"),
+	hoverlabel=dict(bgcolor="white", font_size=13, align="left"),
 )
+fig.update_xaxes(range=[0, x_max], tickprefix="$", tickformat=".2f", title_text="Ingredient cost ($)", tickfont=dict(size=13),
+	showgrid=False, showline=True, linecolor="#bdbdbd", zeroline=False, fixedrange=True)
+fig.update_yaxes(range=[n - 0.5, -0.5], tickmode="array", tickvals=list(range(n)), ticktext=items, tickfont=dict(size=14),
+	showgrid=False, zeroline=False, ticks="", fixedrange=True)
 
-breakdown["order"] = breakdown[
-    "ingredient_group"
-].map({
-    group: i for i, group in enumerate(group_order)
-})
-
-total_data = (
-    by_group.sum(axis=1)
-    .rename("total")
-    .rename_axis("item")
-    .reset_index()
-)
-
-x_scale = alt.Scale(
-    domain=[0, float(total_data["total"].max() * 1.12)],
-    nice=False
-)
-
-y_axis = alt.Y(
-    "item:N",
-    sort=by_group.index.tolist(),
-    title=None,
-    axis=alt.Axis(
-        ticks=False,
-        domain=False,
-        labelFontSize=10
-    )
-)
-
-bars = alt.Chart(breakdown).mark_bar(
-    size=23,
-    stroke="white",
-    strokeWidth=1.5
-).encode(
-    x=alt.X(
-        "cost:Q",
-        stack="zero",
-        title="Ingredient cost ($)",
-        axis=alt.Axis(format="$.2f"),
-        scale=x_scale
-    ),
-    y=y_axis,
-    color=alt.Color(
-        "ingredient_group:N",
-        title=None,
-        scale=alt.Scale(
-            domain=group_order,
-            range=group_colors
-        ),
-        legend=alt.Legend(
-            orient="bottom",
-            columns=6,
-            symbolType="square",
-            symbolSize=90,
-            labelLimit=200
-        )
-    ),
-    order=alt.Order(
-        "order:Q",
-        sort="ascending"
-    )
-)
-
-labels = alt.Chart(total_data).mark_text(
-    align="left",
-    dx=6,
-    fontSize=10
-).encode(
-    x=alt.X("total:Q", scale=x_scale),
-    y=y_axis,
-    text=alt.Text("total:Q", format="$.2f")
-)
-
-chart = (bars + labels).properties(
-    width=760,
-    height=alt.Step(35),
-    title=alt.TitleParams(
-        text="What makes each Taco Bell item expensive to make at home?",
-        subtitle=(
-            f"Ingredient cost per item at {store_name(store)} "
-            "(the cheapest store), split by ingredient type"
-        )
-    )
-)
-
-save_chart(chart, "ingredient_cost_breakdown.json")
+fig.write_html(OUT / "ingredient_cost_breakdown.html", include_plotlyjs=True, full_html=True)
