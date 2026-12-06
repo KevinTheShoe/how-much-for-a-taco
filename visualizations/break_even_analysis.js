@@ -738,6 +738,10 @@ async function initializeBreakEven() {
         refresh();
     }
 
+    // The line reaches this many tacos before the algorithm is mentioned.
+    const ALGORITHM_NOTE_AT = 4;
+    const algorithmNote = get("be-algorithm-note");
+
     function showGuided(stage, progress) {
         let drawn = stage === 1 ? 0 : lastDrawn;
         let tacos = stage === 1 ? 1 : breakEven || lastDrawn;
@@ -751,6 +755,10 @@ async function initializeBreakEven() {
             drawn = Math.round((1 + p * (lastDrawn - 1)) * 20) / 20;
             tacos = Math.floor(drawn);
         }
+
+        algorithmNote.classList.toggle(
+            "is-waiting", drawn < ALGORITHM_NOTE_AT
+        );
 
         if (guide &&
             guide.stage === stage &&
@@ -785,6 +793,7 @@ async function initializeBreakEven() {
         });
 
         if (interactive) {
+            algorithmNote.classList.remove("is-waiting");
             if (!guide) return;
             guide = null;
             hideTooltips();

@@ -1194,3 +1194,11 @@ body > .conclusion {
 @media (prefers-reduced-motion: reduce) {
     #be-takeaway { transition: none; }
 }
+
+/* appears partway through the break-even line (break_even_analysis.js) */
+#be-algorithm-note { transition: opacity 0.6s ease; }
+#be-algorithm-note.is-waiting { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    #be-algorithm-note { transition: none; }
+}

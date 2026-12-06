@@ -94,13 +94,11 @@ async function grocery() {
 		.sort((a, b) => a.total - b.total);
 	const low = stores[0];
 	const high = stores[stores.length - 1];
-	const count = Number(texts.join(' ').match(/each of the (\d+) menu items/)?.[1]);
-	if (!count) return;
 	write('grocery-takeaway',
-		strong(low.name), ' is the cheapest overall: an average of ', strong(money(low.total / count)),
-		' in ingredients per item, ',
+		strong(low.name), ' is the cheapest overall: ', strong(money(low.total)),
+		' in ingredients for one of each item, ',
 		strong(`${Math.round((1 - low.total / high.total) * 100)}% less`),
-		` than ${high.name} (${money(high.total / count)}).`);
+		` than ${high.name} (${money(high.total)}).`);
 }
 
 
