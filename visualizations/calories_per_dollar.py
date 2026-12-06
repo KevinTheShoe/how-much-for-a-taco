@@ -1,10 +1,15 @@
 from palette import (
+    PURPLE,
+    LAVENDER,
     GRID,
     TEXT,
     MUTED_TEXT,
 )
 
-TEAL = "#2a9d8f"
+# Highlights: the best value, and the Crunchy Taco the story follows
+NEUTRAL_BAR = "#cdc9d6"
+NEUTRAL_LABEL = "#666666"
+REFERENCE_LABEL = "#7a4fa3"   # darker lavender, readable as text
 
 from pathlib import Path
 import altair as alt
@@ -35,6 +40,13 @@ data["calories_per_dollar"] = (
     data["item_total_calories"] / data["item_price"]
 )
 
+best = data["calories_per_dollar"] == data["calories_per_dollar"].max()
+reference = data["item_name"] == "Crunchy Taco"
+data["bar_color"] = NEUTRAL_BAR
+data["label_color"] = NEUTRAL_LABEL
+data.loc[reference, ["bar_color", "label_color"]] = [LAVENDER, REFERENCE_LABEL]
+data.loc[best, ["bar_color", "label_color"]] = [PURPLE, PURPLE]
+
 # Shared y encoding: items sorted from most to least calories per dollar
 y = alt.Y(
     "item_name:N",
@@ -45,8 +57,8 @@ y = alt.Y(
 
 bars = alt.Chart(data).mark_bar(
     cornerRadiusEnd=4,
-    color=TEAL,
 ).encode(
+    color=alt.Color("bar_color:N", scale=None),
     x=alt.X(
         "calories_per_dollar:Q",
         title="Calories per dollar",
@@ -60,8 +72,8 @@ labels = alt.Chart(data).mark_text(
     dx=6,
     fontSize=13,
     fontWeight="bold",
-    color=TEAL,
 ).encode(
+    color=alt.Color("label_color:N", scale=None),
     x="calories_per_dollar:Q",
     y=y,
     text=alt.Text("calories_per_dollar:Q", format=".0f"),
@@ -72,6 +84,7 @@ labels = alt.Chart(data).mark_text(
 chart = (bars + labels).properties(
     width="container",
     height=alt.Step(26),
+    padding={"left": 5, "top": 5, "right": 30, "bottom": 5},  # room for the longest bar's label
 ).configure(
     font="Arial",
 ).configure_view(

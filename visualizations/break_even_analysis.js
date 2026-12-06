@@ -89,16 +89,20 @@ async function initializeBreakEven() {
         return null;
     }
 
-    // Sentence under the chart. It depends only on the reader's filling
-    // and time toggle, never on the quantity or the guided story.
+    // Sentence under the chart. It matches the chart: ground beef without
+    // time during the guided story, the reader's own choices afterwards.
+    // It never depends on the quantity.
     function renderTakeaway() {
+        const choice = guide
+            ? { filling: "ground_beef", includeTime: false }
+            : user;
         const filling = section
-            .querySelector(`[data-filling="${user.filling}"] span`)
+            .querySelector(`[data-filling="${choice.filling}"] span`)
             .textContent.toLowerCase();
-        const data = optimizationData.by_filling[user.filling];
-        const first = firstCheaperQuantity(data, user.includeTime);
+        const data = optimizationData.by_filling[choice.filling];
+        const first = firstCheaperQuantity(data, choice.includeTime);
         const time =
-            `${user.includeTime ? "" : "without "}` +
+            `${choice.includeTime ? "" : "without "}` +
             "accounting for preparation time";
 
         const bold = text => {
@@ -734,6 +738,10 @@ async function initializeBreakEven() {
         refresh();
     }
 
+    // The line reaches this many tacos before the algorithm is mentioned.
+    const ALGORITHM_NOTE_AT = 4;
+    const algorithmNote = get("be-algorithm-note");
+
     function showGuided(stage, progress) {
         let drawn = stage === 1 ? 0 : lastDrawn;
         let tacos = stage === 1 ? 1 : breakEven || lastDrawn;
@@ -747,6 +755,10 @@ async function initializeBreakEven() {
             drawn = Math.round((1 + p * (lastDrawn - 1)) * 20) / 20;
             tacos = Math.floor(drawn);
         }
+
+        algorithmNote.classList.toggle(
+            "is-waiting", drawn < ALGORITHM_NOTE_AT
+        );
 
         if (guide &&
             guide.stage === stage &&
@@ -781,6 +793,7 @@ async function initializeBreakEven() {
         });
 
         if (interactive) {
+            algorithmNote.classList.remove("is-waiting");
             if (!guide) return;
             guide = null;
             hideTooltips();

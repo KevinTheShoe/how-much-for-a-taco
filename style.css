@@ -361,63 +361,6 @@ body > .scrolly.is-stacked {
 }
 
 
-/* Grocery cost visualizations */
-
-.grocery-visualizations {
-    max-width: 1200px;
-    margin-block: 60px;
-}
-
-.grocery-visualizations h2,
-.grocery-visualizations p {
-    max-width: 800px;
-    margin-inline: auto;
-}
-
-.grocery-visualizations figure {
-    margin: 40px 0;
-}
-
-.grocery-visualizations img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0;
-}
-
-
-.interactive-chart {
-    margin: 40px auto;
-    overflow-x: auto;
-    text-align: center;
-}
-
-.chart-note {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-
-/* Calories per dollar visualization */
-
-.calorie-visualizations {
-    max-width: 1200px;
-    margin-block: 60px;
-}
-
-.calorie-visualizations h2,
-.calorie-visualizations p {
-    max-width: 800px;
-    margin-inline: auto;
-}
-
-/* Keep the chart in the same column as the heading and text */
-#calories-per-dollar {
-    display: block;       /* vega-embed defaults to inline-block, which collapses the width */
-    max-width: 800px;
-    margin: 24px auto 0;
-}
-
 /* Break-even final layout */
 
 #break-even-section {
@@ -913,9 +856,7 @@ body > .scrolly.is-stacked {
 /* ---------- Introduction ---------- */
 
 body > .intro {
-	min-height: 100vh;
-	min-height: 100svh;
-	margin-block: -40px 0; /* cancels the body margin so it fills exactly one screen */
+	margin-block: 0;
 	padding: 24px;
 	display: flex;
 	flex-direction: column;
@@ -924,10 +865,15 @@ body > .intro {
 }
 .intro > * { margin: 0; animation: intro-in 0.6s ease-out both; }
 .intro h1 {
-	margin-top: auto; /* with the source note's auto margin, centres the block */
 	font-size: clamp(40px, min(9vw, 13vh), 80px);
 	line-height: 1.1;
 	text-wrap: balance;
+}
+.intro-authors {
+	margin-top: 12px;
+	color: var(--muted);
+	text-wrap: balance;
+	animation-delay: 0.1s;
 }
 .intro-lede {
 	max-width: 32em;
@@ -965,8 +911,7 @@ body > .intro {
 	stroke-linejoin: round;
 }
 .intro .intro-source {
-	margin-top: auto;
-	padding-top: 16px;
+	padding-top: 24px;
 	color: var(--muted);
 	font-size: 12px;
 	animation-delay: 0.55s;
@@ -1095,4 +1040,165 @@ body > .intro {
 
 @media (prefers-reduced-motion: reduce) {
     #be-story .be-narration p { transition: none !important; }
+}
+
+
+/* ---------- Story: calories, grocery stores and conclusion ---------- */
+
+body > .story-section {
+    max-width: 1200px;
+    margin-block: 80px;
+    text-align: center;
+}
+
+/* the break-even section already ends with a divider and transition */
+body > #break-even-section + .calorie-visualizations { margin-top: -4px; }
+
+.story-section h2 { line-height: 1.25; text-wrap: balance; }
+
+.story-section > h2,
+.story-section > p,
+.story-transition {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.interactive-chart {
+    max-width: 800px;
+    margin: 24px auto 12px;
+    overflow-x: auto;
+}
+
+#calories-per-dollar {
+    display: block; /* vega-embed defaults to inline-block, which collapses the width */
+    width: 100%;
+}
+.chart-wide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+}
+
+.chart-note {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+}
+.chart-key span {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 3px;
+}
+.key-best { background: #36399a; }
+.key-reference { background: #a77bca; }
+.key-other { background: #cdc9d6; }
+
+
+.takeaway { font-size: 22px; text-wrap: balance; }
+.takeaway:empty { display: none; }
+.takeaway strong,
+.conclusion-final { color: #36399a; }
+
+body > .story-section .story-transition { margin-top: 56px; margin-bottom: 0; text-wrap: balance; }
+.transition-question {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #36399a;
+}
+.story-transition .transition-question { margin-bottom: 8px; }
+body > .story-section + .story-section { margin-top: 64px; }
+
+/* the Plotly chart inside is a fixed 1100 x 1200 */
+#ingredient-cost-breakdown {
+    max-width: 100%;
+    margin-top: 8px;
+}
+#ingredient-cost-breakdown iframe {
+    display: block;
+    width: 1116px;
+    height: 1220px;
+    margin-inline: auto;
+    border: none;
+}
+
+body > .conclusion {
+    margin-block: 112px;
+    font-size: 20px;
+    text-wrap: balance;
+}
+.conclusion h2 { font-size: clamp(32px, 6vw, 48px); }
+.conclusion .conclusion-final { margin-top: 32px; font-size: 26px; line-height: 1.35; }
+
+@media (max-width: 600px) {
+    body > .story-section { padding-inline: 16px; }
+    .takeaway { font-size: 19px; }
+}
+
+
+/* ---------- Window-size fixes ---------- */
+
+/* picker headings: never break in the middle of a word */
+#picker-table thead th { overflow-wrap: normal; }
+@container (min-width: 561px) and (max-width: 819px) {
+    #picker-table thead th { font-size: 12px; padding-inline: 3px; }
+    #picker-table .col-ingredient { width: 17%; }
+}
+
+/* short, narrow screens: the one-line product card has no room for the store */
+@media (max-width: 900px) and (max-height: 700px) {
+    #picker-table .card .meta { display: none; }
+}
+
+/* the receipt only has room to sit higher when the window is wide */
+@media (max-width: 1199px) {
+    #break-even-section .be-shopping-panel { margin-top: 0; }
+}
+
+/* narrow windows: fillings in one row, and no column wider than the window */
+@media (max-width: 750px) {
+    #break-even-section .be-main-layout { grid-template-columns: minmax(0, 1fr); }
+    #break-even-section .be-filling-picker { flex-direction: row; gap: 8px; }
+    #break-even-section .be-filling-card { min-width: 0; font-size: 14px; }
+    #break-even-section .be-filling-card img { max-height: 90px; }
+    body > #break-even-section { padding-inline: 16px; }
+}
+
+
+/* ---------- Break-even takeaway, under the calculator ---------- */
+
+#be-takeaway { transition: opacity 0.9s ease; }
+#be-takeaway.is-waiting { opacity: 0; }
+
+/* compact while pinned, so it fits on screen with the chart */
+#be-story.is-ready:not(.is-static) #be-takeaway {
+    min-height: 2lh;
+    margin: 12px auto 0;
+    font-size: 19px;
+    line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #be-takeaway { transition: none; }
+}
+
+/* appears partway through the break-even line (break_even_analysis.js) */
+#be-algorithm-note { transition: opacity 0.6s ease; }
+#be-algorithm-note.is-waiting { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    #be-algorithm-note { transition: none; }
 }
